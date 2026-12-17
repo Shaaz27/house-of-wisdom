@@ -15,7 +15,10 @@ books read fully offline. Readers can build their own shelves (style, wood finis
 | `src/lib/downloads.ts` | Download manager: fetch with progress → IndexedDB, works offline |
 | `src/lib/backend.ts` | Supabase client (loaded only when configured), auth (email, Google, Apple, Facebook) |
 | `src/lib/store.ts` | Shelves, progress, bookmarks, reading prefs; per account, synced to Supabase |
-| `src/lib/text.ts` | Splits plain-text books into chapters, verse-aware |
+| `src/lib/text.ts` | Splits plain-text books into chapters: from each book's contents page, a per-book heading rule, or headings it recognises |
+| `src/lib/ai.ts`, `src/components/ReadingHelper.tsx` | The AI reading helper in the reader: explain, define, summarize, recap, quiz, ask |
+| `supabase/functions/reading-helper/` | Edge Function that calls Claude for the helper (streams answers; quizzes as checked JSON) |
+| `supabase/functions/_shared/reading-helper.ts` | The helper's prompts, limits and request checks, shared by the server and the app |
 | `content/books/` | 58 public-domain texts from Project Gutenberg (via the GITenberg mirror), 15 wings |
 | `supabase/` | Database migration (tables, row-level security, storage bucket) and generated seed |
 | `scripts/` | Catalog/seed generator and the book uploader |
@@ -52,6 +55,23 @@ npm run build     # production build in dist/
 6. `npm run build`. With Supabase configured, books are no longer copied into `dist/`, so the app
    download stays small; books come from the storage bucket through short-lived signed URLs.
 
+### Switch on the AI reading helper
+
+The helper runs Claude on the server, so the API key never reaches the app.
+
+```bash
+supabase secrets set ANTHROPIC_API_KEY=<your key from console.anthropic.com>
+supabase secrets set HELPER_DAILY_LIMIT=60     # optional; requests per reader per day
+supabase functions deploy reading-helper
+```
+
+The migration `20261218000000_reading_helper.sql` adds the per-reader daily counter. Only signed-in
+readers can use the helper. Each request carries the book's title, the reader's place and the text of
+the current section up to what is on screen, so answers never spoil what comes later. It uses
+`claude-opus-5-5`, low effort for quick lookups, prompt caching on the book text, and Anthropic's
+recommended fallback model if a request is declined. Without a backend the helper button is hidden
+(except in a claude.ai preview, which uses the page's built-in Claude access).
+
 ## Mobile apps
 
 ```bash
@@ -68,8 +88,10 @@ in `content/catalog.source.json`, then `npm run catalog` (rebuilds `src/data/cat
 
 ## Decisions (Phase 3)
 
-- **Plain text first, EPUB next.** Gutenberg plain text keeps the pipeline simple; plays and poetry
-  collections get imperfect chapter lists. Moving to EPUB (foliate-js) is the planned fix.
+- **Plain text, structured at read time.** Chapters come from each book's contents page where its
+  titles reappear as headings, else from a heading rule in `content/catalog.source.json`, else from
+  recognised headings. A few books (Herodotus, Marco Polo, Gibbon, Bulfinch) still have rough
+  contents lists; giving them rules, or moving to EPUB, is the fix.
 - **Library state as one JSON document per reader** (`library_state`), last write wins. Simple and
   offline-friendly; can be normalised later if we need analytics on shelves.
 - **Budget:** under 250 KB of gzipped JavaScript (currently ~137 KB); CI fails above that.

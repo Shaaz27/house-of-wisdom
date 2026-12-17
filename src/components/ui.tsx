@@ -30,7 +30,8 @@ const P: Record<string, string> = {
   download: 'M12 4v11M7 10l5 5 5-5M5 20h14', check: 'M5 12l5 5 9-10', plus: 'M12 5v14M5 12h14',
   list: 'M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01', type: 'M3 19 8 5l5 14M4.8 14h6.4M14 19l3.5-9 3.5 9M15.2 16h4.6',
   mark: 'M6 3h12v18l-6-4-6 4z', trash: 'M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3', filter: 'M4 6h16M7 12h10M10 18h4',
-  edit: 'M4 20h4L19 9l-4-4L4 16zM13 7l4 4', shelfAdd: 'M4 19h16M6 15V7M10 15V5M14 9v6M18 9v6M12 9h8',
+  edit: 'M4 20h4L19 9l-4-4L4 16zM13 7l4 4',
+  spark: 'M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8zM19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z', shelfAdd: 'M4 19h16M6 15V7M10 15V5M14 9v6M18 9v6M12 9h8',
 };
 export function Icon({ name, size = 22, fill, ...p }: { name: keyof typeof P | string; size?: number; fill?: string } & SVGProps<SVGSVGElement>) {
   return (
