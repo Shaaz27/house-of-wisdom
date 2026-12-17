@@ -1,5 +1,10 @@
 # Connect the Supabase backend
 
+**Status:** connected. Project `sfradakcsjxlevlbrwyl` (eu-west-1) has the schema, the catalog,
+the 58 books in storage and the `reading-helper` function. Production builds use `.env.production`.
+Still to do by hand: the `ANTHROPIC_API_KEY` Edge Function secret, and the sign-in providers (step 5).
+The steps below are for setting up another project or redeploying.
+
 About 15 minutes. You never paste a key into the app's code or into chat: keys live in GitHub's
 encrypted secrets, and the **Deploy backend** workflow does the rest.
 
