@@ -1,6 +1,7 @@
 # Builds the Android app (an APK you can install on a phone).
 # Every push to main: the APK is attached to the run as "house-of-wisdom-android".
-# A tag like v0.1.0: the APK is also attached to a GitHub Release.
+# New version: when package.json's version has no release yet, this creates the tag v<version>
+# and a GitHub Release with the APK. To release, bump "version" in package.json and push.
 # These are debug-signed test builds; Play Store releases need an upload key (see docs/RELEASE.md).
 name: Android app
 
@@ -34,17 +35,26 @@ jobs:
         working-directory: android
         run: ./gradlew assembleDebug --no-daemon
       - name: Name the APK
+        id: name
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          version="${GITHUB_REF_NAME#v}"
-          [ "$GITHUB_REF_TYPE" = tag ] || version="main-${GITHUB_SHA::7}"
+          version="$(node -p 'require("./package.json").version')"
+          release=false
+          if [ "$GITHUB_REF" = refs/heads/main ] && ! gh release view "v$version" >/dev/null 2>&1; then release=true; fi
+          [ "$GITHUB_REF_TYPE" = tag ] && release=true && version="${GITHUB_REF_NAME#v}"
+          name="$version"; [ "$release" = true ] || name="$version-${GITHUB_SHA::7}"
           mkdir -p out
-          cp android/app/build/outputs/apk/debug/app-debug.apk "out/house-of-wisdom-$version.apk"
+          cp android/app/build/outputs/apk/debug/app-debug.apk "out/house-of-wisdom-$name.apk"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "release=$release" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@v4
         with:
           name: house-of-wisdom-android
           path: out/*.apk
-      - name: Attach to a release
-        if: github.ref_type == 'tag'
+      - name: Publish the release
+        if: steps.name.outputs.release == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "$GITHUB_REF_NAME" out/*.apk --title "House of Wisdom $GITHUB_REF_NAME" --generate-notes
+          VERSION: ${{ steps.name.outputs.version }}
+        run: gh release create "v$VERSION" out/*.apk --target "$GITHUB_SHA" --title "House of Wisdom $VERSION" --generate-notes

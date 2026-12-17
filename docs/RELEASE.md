@@ -15,14 +15,10 @@ Then tell Supabase where the app lives, or sign-up confirmation emails will link
 ## Android app
 
 Every push to `main` runs the **Android app** workflow and attaches an APK to the run
-(Actions > Android app > the run > Artifacts > `house-of-wisdom-android`). To publish a version:
-
-```bash
-git tag v0.1.0
-git push origin v0.1.0
-```
-
-That creates a GitHub Release with `house-of-wisdom-0.1.0.apk` attached. To install it, open the
+(Actions > Android app > the run > Artifacts > `house-of-wisdom-android`). To publish a version, raise
+`"version"` in `package.json` (for example to `0.2.0`) and push to `main`: the workflow creates the
+tag `v0.2.0` and a GitHub Release with `house-of-wisdom-0.2.0.apk` attached. (Pushing a `v*` tag
+yourself also works.) To install it, open the
 release on an Android phone, download the APK and allow installing from your browser when asked.
 
 These builds are signed with a debug key: fine for testing and sharing, not for the Play Store.
