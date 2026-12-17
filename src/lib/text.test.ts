@@ -31,11 +31,11 @@ describe('parseBook', () => {
   it('parses every bundled book into readable chapters without dropping words', () => {
     for (const b of data.books) {
       const raw = fs.readFileSync(`content/books/${b.id}.txt`, 'utf8');
-      const ch = parseBook(raw);
+      const ch = parseBook(raw, { rule: (b as { rule?: string }).rule });
       expect(ch.length, b.id).toBeGreaterThan(0);
       const words = ch.reduce((s, c) => s + c.words, 0);
-      // Headings themselves are not counted, so allow a small difference.
-      expect(words / b.words, b.id).toBeGreaterThan(0.95);
+      // Headings and contents pages are not part of the reading text, so allow a small difference.
+      expect(words / b.words, b.id).toBeGreaterThan(0.9);
       expect(Math.max(...ch.map((c) => c.words)), b.id).toBeLessThan(14000);
     }
   });

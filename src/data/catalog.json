@@ -233,7 +233,8 @@
    "wing": "religion",
    "blurb": "The Qur'an in J. M. Rodwell's 1861 English translation.",
    "words": 203206,
-   "bytes": 1098803
+   "bytes": 1098803,
+   "rule": "^SURA\\s?\\d*\\s+[IVXLC]+\\.?.*$"
   },
   {
    "id": "bhagavad-gita",
@@ -354,7 +355,8 @@
    "wing": "literature",
    "blurb": "London and Paris before and during the French Revolution.",
    "words": 135843,
-   "bytes": 768568
+   "bytes": 768568,
+   "rule": "^(Book the (First|Second|Third)--.*|[IVXL]+\\. [A-Z].{2,60})$"
   },
   {
    "id": "hamlet",
@@ -365,7 +367,8 @@
    "wing": "literature",
    "blurb": "The Prince of Denmark is told by his father's ghost that the new king is a murderer.",
    "words": 31959,
-   "bytes": 180161
+   "bytes": 180161,
+   "rule": "^(ACT [IVX]+|SCENE [IVX]+\\..*)$"
   },
   {
    "id": "romeo-and-juliet",
@@ -640,7 +643,8 @@
    "wing": "mystery",
    "blurb": "Twelve cases for the great detective, from A Scandal in Bohemia onward.",
    "words": 104494,
-   "bytes": 562331
+   "bytes": 562331,
+   "rule": "^(ADVENTURE [IVX]+\\. .*|[IVX]+\\. THE ADVENTURE OF .*)$"
   },
   {
    "id": "hound-of-the-baskervilles",

@@ -7,6 +7,8 @@ export interface Wing { id: string; name: string; note: string; shelf: ShelfStyl
 export interface Book {
   id: string; gutenbergId: number; title: string; author: string; year: number;
   wing: string; blurb: string; words: number; bytes: number;
+  /** Optional regular expression for chapter headings, for books whose contents page cannot be matched. */
+  rule?: string;
 }
 
 export const WINGS: Wing[] = data.wings as Wing[];

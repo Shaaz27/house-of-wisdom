@@ -17,6 +17,7 @@ const books = raw.map((b) => {
     blurb: src.books[b.id] || '',
     words: text.split(/\s+/).length,
     bytes: Buffer.byteLength(text),
+    ...(src.rules?.[b.id] ? { rule: src.rules[b.id] } : {}),
   };
 });
 const missing = books.filter((b) => !b.blurb).map((b) => b.id);

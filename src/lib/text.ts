@@ -24,11 +24,86 @@ export function paragraphs(body: string): Block[] {
   return out;
 }
 
-export function parseBook(raw: string, chunkWords = 3000): Chapter[] {
+const norm = (t: string) => t.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, ' ').trim();
+type Seg = { title: string; body: string };
+
+/**
+ * Most Gutenberg texts open with a contents page whose titles reappear as headings in the body.
+ * When that is the case, chapters start exactly at those headings and take their titles from the
+ * contents page. Returns null when there is no usable contents page.
+ */
+export function fromContents(raw: string): Seg[] | null {
+  const lines = raw.split('\n');
+  let c = -1;
+  for (let i = 0; i < Math.min(lines.length, 2500); i++) if (/^\s*(table of )?contents[.:]?\s*$/i.test(lines[i])) { c = i; break; }
+  if (c < 0) return null;
+  const entries: string[] = [];
+  let i = c + 1, blank = 0;
+  for (; i < lines.length && i < c + 800; i++) {
+    const l = lines[i].trim();
+    if (!l) { blank++; if (entries.length >= 3 && blank >= 4) break; continue; }
+    blank = 0;
+    const e = l.replace(/\s*\.{2,}.*$/, '').replace(/\s+\d+\s*$/, '').replace(/^\[|\]$/g, '').trim();
+    if (!e || /^(page|chap\.?)$/i.test(e)) continue;
+    if (entries.length >= 3 && norm(e) === norm(entries[0])) break; // the body has begun
+    if (e.length > 140) break;
+    entries.push(e);
+  }
+  if (entries.length < 3) return null;
+  const headingAt = (k: number) => { const t = lines[k].trim(); return t.length > 0 && t.length < 150 && (k === 0 || !lines[k - 1].trim()); };
+  const starts: { line: number; title: string }[] = [];
+  let pos = i;
+  for (const e of entries) {
+    const ne = norm(e);
+    if (!ne) continue;
+    for (let k = pos; k < lines.length; k++) {
+      if (!headingAt(k)) continue;
+      const nl = norm(lines[k]);
+      if (!nl) continue;
+      let next = k + 1;
+      while (next < lines.length && next < k + 4 && !lines[next].trim()) next++;
+      const joined = next < lines.length && lines[next].trim().length < 90 ? norm(lines[k] + ' ' + lines[next]) : nl;
+      const same = (h: string) => ne.length < 7 ? h === ne
+        : h.startsWith(ne) || (ne.startsWith(h) && h.length >= Math.min(12, ne.length * 0.6)) || (ne.length >= 12 && h.length < ne.length + 20 && h.includes(' ' + ne));
+      if (same(nl) || (joined !== nl && ne.length >= 7 && joined.startsWith(ne))) { starts.push({ line: k, title: e }); pos = k + 1; break; }
+    }
+  }
+  if (starts.length < 3 || starts.length < entries.length * 0.5) return null;
+  return build(lines, starts, i);
+}
+
+/** Chapters start at every line matching a book-specific rule (see content/catalog.source.json). */
+export function fromRule(raw: string, rule: string): Seg[] | null {
+  const re = new RegExp(rule);
+  const lines = raw.split('\n');
+  const starts = lines.flatMap((l, k) => (re.test(l.replace(/\s+$/, '')) ? [{ line: k, title: l.trim() }] : []));
+  return starts.length >= 2 ? build(lines, starts, 0) : null;
+}
+
+function build(lines: string[], starts: { line: number; title: string }[], from: number): Seg[] {
+  const segs: Seg[] = [];
+  const pre = lines.slice(from, starts[0].line).join('\n');
+  if (pre.trim().length > 400) segs.push({ title: 'Opening', body: pre });
+  let carry: Seg | null = null;
+  starts.forEach((s, n) => {
+    const end = n + 1 < starts.length ? starts[n + 1].line : lines.length;
+    // The heading line can run longer than the contents entry (a scene's place, say): keep the rest.
+    const head = lines[s.line].trim();
+    const extra = norm(head).length > norm(s.title).length + 2 ? head : '';
+    let seg: Seg = { title: s.title, body: [extra, ...lines.slice(s.line + 1, end)].join('\n') };
+    if (carry) { seg = { title: `${carry.title} · ${seg.title}`, body: carry.body + '\n\n' + seg.body }; carry = null; }
+    if (seg.body.trim().length < 300 && n + 1 < starts.length) carry = seg; // an act title, a part title
+    else segs.push(seg);
+  });
+  return segs;
+}
+
+export function parseBook(raw: string, opts: { rule?: string; chunkWords?: number } = {}): Chapter[] {
+  const chunkWords = opts.chunkWords ?? 3000;
   raw = raw.replace(/\r\n?/g, '\n').replace(/^\uFEFF/, '');
   const heads = [...raw.matchAll(HEAD)];
-  let segs: { title: string; body: string }[] = [];
-  if (heads.length >= 3) {
+  let segs: Seg[] = (opts.rule && fromRule(raw, opts.rule)) || fromContents(raw) || [];
+  if (!segs.length && heads.length >= 3) {
     const pre = raw.slice(0, heads[0].index);
     if (pre.trim().length > 400) segs.push({ title: 'Opening', body: pre });
     heads.forEach((m, i) => segs.push({
@@ -38,7 +113,6 @@ export function parseBook(raw: string, chunkWords = 3000): Chapter[] {
     // Headings listed in a table of contents (they appear again later) are gathered into one
     // Contents section. Any other heading with almost no text under it (a volume title, a short
     // numbered poem) absorbs the following sections until it holds real text. Nothing is dropped.
-    const norm = (t: string) => t.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
     const seenLater = new Map<string, number>();
     segs.forEach((s, i) => seenLater.set(norm(s.title), i));
     const contents: string[] = [];
@@ -89,6 +163,6 @@ export function parseBook(raw: string, chunkWords = 3000): Chapter[] {
 }
 
 function tidy(t: string) {
-  const s = t.replace(/\s+/g, ' ').trim();
+  const s = t.replace(/[=_]+/g, ' ').replace(/\s+/g, ' ').trim();
   return s === s.toUpperCase() && s.length > 3 ? s.charAt(0) + s.slice(1).toLowerCase().replace(/\b([ivxlc]+)\b/g, (m) => m.toUpperCase()) : s;
 }

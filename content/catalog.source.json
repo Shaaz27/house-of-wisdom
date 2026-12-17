@@ -1,85 +1,176 @@
 {
-"wings": [
- {"id":"literature","name":"Literature","note":"The great classics","shelf":"curve"},
- {"id":"history","name":"History","note":"Empires, eras and travels","shelf":"stagger"},
- {"id":"poetry","name":"Poetry","note":"Verse and song","shelf":"ledge"},
- {"id":"philosophy","name":"Philosophy","note":"How to live, how to rule","shelf":"cubby"},
- {"id":"religion","name":"Religion","note":"Scripture and the search for meaning","shelf":"ledge"},
- {"id":"romance","name":"Romance","note":"Love, pride and longing","shelf":"curve"},
- {"id":"war","name":"War","note":"Battle, strategy and courage","shelf":"stagger"},
- {"id":"fiction","name":"Fiction","note":"Monsters, mirrors and dark tales","shelf":"cubby"},
- {"id":"mythology","name":"Mythology","note":"Gods, heroes and legends","shelf":"curve"},
- {"id":"mystery","name":"Mystery","note":"Clues, crimes and detectives","shelf":"ledge"},
- {"id":"adventure","name":"Adventure","note":"Far journeys and strange seas","shelf":"stagger"},
- {"id":"science","name":"Science","note":"Nature, space and time","shelf":"cubby"},
- {"id":"biography","name":"Biography","note":"Lives in their own words","shelf":"ledge"},
- {"id":"nonfiction","name":"Non-fiction","note":"Essays and arguments","shelf":"curve"},
- {"id":"children","name":"Children","note":"Stories to share aloud","shelf":"stagger"}
-],
-"books": {
-"pride-and-prejudice":"Elizabeth Bennet and Mr Darcy misjudge each other across ballrooms and drawing rooms.",
-"sense-and-sensibility":"Sensible Elinor and passionate Marianne Dashwood face heartbreak and money troubles.",
-"persuasion":"Years after being talked out of an engagement, Anne Elliot meets Captain Wentworth again.",
-"jane-eyre":"An orphaned governess finds love at Thornfield Hall, and a secret in its attic.",
-"wuthering-heights":"The wild, destructive love of Catherine and Heathcliff on the Yorkshire moors.",
-"histories-herodotus":"The first great work of history: the Persian Wars and the peoples of the ancient world.",
-"peloponnesian-war":"Thucydides' eyewitness account of the long war between Athens and Sparta.",
-"decline-and-fall-1":"Gibbon's monumental history of how Rome declined, beginning with the age of the Antonines.",
-"marco-polo-1":"The Venetian's account of the Silk Road and the court of Kublai Khan, in Yule's annotated edition.",
-"art-of-war":"Sun Tzu's thirteen short chapters on strategy, deception and winning without fighting.",
-"red-badge-of-courage":"A young Union soldier confronts fear and courage in the American Civil War.",
-"gallic-war":"Julius Caesar's own account of his campaigns in Gaul, Germany and Britain.",
-"koran-rodwell":"The Qur'an in J. M. Rodwell's 1861 English translation.",
-"bhagavad-gita":"Krishna's counsel to Arjuna on duty and devotion, in Edwin Arnold's verse translation.",
-"confessions-augustine":"Augustine's searching account of his restless youth and conversion.",
-"dhammapada":"Verses attributed to the Buddha on the mind, conduct and the path to freedom.",
-"frankenstein":"A young scientist creates life and is haunted by what he has made.",
-"dracula":"Letters and diaries trace a Transylvanian count's arrival in England.",
-"dorian-gray":"A beautiful young man stays unchanged while his portrait records every sin.",
-"modest-proposal":"Swift's savage satire on the treatment of the Irish poor.",
-"walden":"Thoreau's two years in a cabin by Walden Pond, plus his essay on civil disobedience.",
-"common-sense":"The 1776 pamphlet that argued for American independence.",
-"great-expectations":"Orphan Pip rises from the forge to London, guided by a mysterious benefactor.",
-"tale-of-two-cities":"London and Paris before and during the French Revolution.",
-"hamlet":"The Prince of Denmark is told by his father's ghost that the new king is a murderer.",
-"romeo-and-juliet":"Two young lovers from feuding houses in Verona.",
-"bulfinch-mythology":"Greek and Roman myths, Arthurian romance and the legends of Charlemagne retold.",
-"iliad":"The wrath of Achilles in the tenth year of the Trojan War, in Butler's prose.",
-"odyssey":"Odysseus' ten-year voyage home from Troy, in Butler's prose.",
-"arabian-nights":"Scheherazade's tales: Aladdin, Ali Baba, Sindbad and more, edited by Andrew Lang.",
-"meditations":"The Roman emperor's private notes to himself on calm, duty and mortality.",
-"republic":"Plato's dialogue on justice and the ideal city.",
-"the-prince":"Machiavelli's blunt handbook on how rulers gain and keep power.",
-"beyond-good-and-evil":"Nietzsche's attack on the moral certainties of philosophers.",
-"leaves-of-grass":"Whitman celebrates the self, the body and democracy in free verse.",
-"paradise-lost":"Milton's epic of Satan's rebellion and the fall of Adam and Eve.",
-"songs-innocence-experience":"Blake's paired poems of childhood wonder and its loss.",
-"origin-of-species":"Darwin's argument for evolution by natural selection.",
-"relativity":"Einstein's own popular explanation of special and general relativity.",
-"war-of-the-worlds":"Martians land in Surrey and the world is not ready.",
-"franklin-autobiography":"Benjamin Franklin's account of his life, from printer's apprentice to statesman.",
-"story-of-my-life":"Helen Keller describes her early life and her education with Anne Sullivan.",
-"up-from-slavery":"Booker T. Washington's journey from slavery to founding Tuskegee Institute.",
-"frederick-douglass":"Douglass's own narrative of his life in slavery and his escape.",
-"alice":"Alice follows a white rabbit down a hole into a world of riddles and madness.",
-"treasure-island":"Young Jim Hawkins, a treasure map and the pirate Long John Silver.",
-"grimms-fairy-tales":"Hansel and Gretel, Rapunzel, Snow White and dozens more.",
-"peter-pan":"The boy who would not grow up takes the Darling children to Neverland.",
-"wizard-of-oz":"Dorothy, a cyclone, and the yellow brick road to the Emerald City.",
-"sherlock-holmes":"Twelve cases for the great detective, from A Scandal in Bohemia onward.",
-"hound-of-the-baskervilles":"A spectral hound haunts the moors and the Baskerville heir.",
-"man-who-was-thursday":"A poet-detective infiltrates a council of anarchists named for the days of the week.",
-"woman-in-white":"A drawing teacher meets a mysterious woman on a moonlit road.",
-"moby-dick":"Captain Ahab hunts the white whale across every ocean.",
-"around-the-world-80-days":"Phileas Fogg bets his fortune he can circle the globe in eighty days.",
-"twenty-thousand-leagues":"Captain Nemo's submarine Nautilus beneath the world's seas.",
-"robinson-crusoe":"A castaway builds a life alone on a desert island.",
-"rubaiyat":"The quatrains of Omar Khayyám in Edward FitzGerald's famous English version."
-},
-"fixes": {
-"histories-herodotus":{"title":"The History of Herodotus, Vol. 1","author":"Herodotus, tr. G. C. Macaulay"},
-"marco-polo-1":{"title":"The Travels of Marco Polo, Vol. 1","author":"Marco Polo, ed. Henry Yule"},
-"peloponnesian-war":{"author":"Thucydides, tr. Richard Crawley"},
-"decline-and-fall-1":{"title":"The Decline and Fall of the Roman Empire, Vol. 1"}
-}
+ "wings": [
+  {
+   "id": "literature",
+   "name": "Literature",
+   "note": "The great classics",
+   "shelf": "curve"
+  },
+  {
+   "id": "history",
+   "name": "History",
+   "note": "Empires, eras and travels",
+   "shelf": "stagger"
+  },
+  {
+   "id": "poetry",
+   "name": "Poetry",
+   "note": "Verse and song",
+   "shelf": "ledge"
+  },
+  {
+   "id": "philosophy",
+   "name": "Philosophy",
+   "note": "How to live, how to rule",
+   "shelf": "cubby"
+  },
+  {
+   "id": "religion",
+   "name": "Religion",
+   "note": "Scripture and the search for meaning",
+   "shelf": "ledge"
+  },
+  {
+   "id": "romance",
+   "name": "Romance",
+   "note": "Love, pride and longing",
+   "shelf": "curve"
+  },
+  {
+   "id": "war",
+   "name": "War",
+   "note": "Battle, strategy and courage",
+   "shelf": "stagger"
+  },
+  {
+   "id": "fiction",
+   "name": "Fiction",
+   "note": "Monsters, mirrors and dark tales",
+   "shelf": "cubby"
+  },
+  {
+   "id": "mythology",
+   "name": "Mythology",
+   "note": "Gods, heroes and legends",
+   "shelf": "curve"
+  },
+  {
+   "id": "mystery",
+   "name": "Mystery",
+   "note": "Clues, crimes and detectives",
+   "shelf": "ledge"
+  },
+  {
+   "id": "adventure",
+   "name": "Adventure",
+   "note": "Far journeys and strange seas",
+   "shelf": "stagger"
+  },
+  {
+   "id": "science",
+   "name": "Science",
+   "note": "Nature, space and time",
+   "shelf": "cubby"
+  },
+  {
+   "id": "biography",
+   "name": "Biography",
+   "note": "Lives in their own words",
+   "shelf": "ledge"
+  },
+  {
+   "id": "nonfiction",
+   "name": "Non-fiction",
+   "note": "Essays and arguments",
+   "shelf": "curve"
+  },
+  {
+   "id": "children",
+   "name": "Children",
+   "note": "Stories to share aloud",
+   "shelf": "stagger"
+  }
+ ],
+ "books": {
+  "pride-and-prejudice": "Elizabeth Bennet and Mr Darcy misjudge each other across ballrooms and drawing rooms.",
+  "sense-and-sensibility": "Sensible Elinor and passionate Marianne Dashwood face heartbreak and money troubles.",
+  "persuasion": "Years after being talked out of an engagement, Anne Elliot meets Captain Wentworth again.",
+  "jane-eyre": "An orphaned governess finds love at Thornfield Hall, and a secret in its attic.",
+  "wuthering-heights": "The wild, destructive love of Catherine and Heathcliff on the Yorkshire moors.",
+  "histories-herodotus": "The first great work of history: the Persian Wars and the peoples of the ancient world.",
+  "peloponnesian-war": "Thucydides' eyewitness account of the long war between Athens and Sparta.",
+  "decline-and-fall-1": "Gibbon's monumental history of how Rome declined, beginning with the age of the Antonines.",
+  "marco-polo-1": "The Venetian's account of the Silk Road and the court of Kublai Khan, in Yule's annotated edition.",
+  "art-of-war": "Sun Tzu's thirteen short chapters on strategy, deception and winning without fighting.",
+  "red-badge-of-courage": "A young Union soldier confronts fear and courage in the American Civil War.",
+  "gallic-war": "Julius Caesar's own account of his campaigns in Gaul, Germany and Britain.",
+  "koran-rodwell": "The Qur'an in J. M. Rodwell's 1861 English translation.",
+  "bhagavad-gita": "Krishna's counsel to Arjuna on duty and devotion, in Edwin Arnold's verse translation.",
+  "confessions-augustine": "Augustine's searching account of his restless youth and conversion.",
+  "dhammapada": "Verses attributed to the Buddha on the mind, conduct and the path to freedom.",
+  "frankenstein": "A young scientist creates life and is haunted by what he has made.",
+  "dracula": "Letters and diaries trace a Transylvanian count's arrival in England.",
+  "dorian-gray": "A beautiful young man stays unchanged while his portrait records every sin.",
+  "modest-proposal": "Swift's savage satire on the treatment of the Irish poor.",
+  "walden": "Thoreau's two years in a cabin by Walden Pond, plus his essay on civil disobedience.",
+  "common-sense": "The 1776 pamphlet that argued for American independence.",
+  "great-expectations": "Orphan Pip rises from the forge to London, guided by a mysterious benefactor.",
+  "tale-of-two-cities": "London and Paris before and during the French Revolution.",
+  "hamlet": "The Prince of Denmark is told by his father's ghost that the new king is a murderer.",
+  "romeo-and-juliet": "Two young lovers from feuding houses in Verona.",
+  "bulfinch-mythology": "Greek and Roman myths, Arthurian romance and the legends of Charlemagne retold.",
+  "iliad": "The wrath of Achilles in the tenth year of the Trojan War, in Butler's prose.",
+  "odyssey": "Odysseus' ten-year voyage home from Troy, in Butler's prose.",
+  "arabian-nights": "Scheherazade's tales: Aladdin, Ali Baba, Sindbad and more, edited by Andrew Lang.",
+  "meditations": "The Roman emperor's private notes to himself on calm, duty and mortality.",
+  "republic": "Plato's dialogue on justice and the ideal city.",
+  "the-prince": "Machiavelli's blunt handbook on how rulers gain and keep power.",
+  "beyond-good-and-evil": "Nietzsche's attack on the moral certainties of philosophers.",
+  "leaves-of-grass": "Whitman celebrates the self, the body and democracy in free verse.",
+  "paradise-lost": "Milton's epic of Satan's rebellion and the fall of Adam and Eve.",
+  "songs-innocence-experience": "Blake's paired poems of childhood wonder and its loss.",
+  "origin-of-species": "Darwin's argument for evolution by natural selection.",
+  "relativity": "Einstein's own popular explanation of special and general relativity.",
+  "war-of-the-worlds": "Martians land in Surrey and the world is not ready.",
+  "franklin-autobiography": "Benjamin Franklin's account of his life, from printer's apprentice to statesman.",
+  "story-of-my-life": "Helen Keller describes her early life and her education with Anne Sullivan.",
+  "up-from-slavery": "Booker T. Washington's journey from slavery to founding Tuskegee Institute.",
+  "frederick-douglass": "Douglass's own narrative of his life in slavery and his escape.",
+  "alice": "Alice follows a white rabbit down a hole into a world of riddles and madness.",
+  "treasure-island": "Young Jim Hawkins, a treasure map and the pirate Long John Silver.",
+  "grimms-fairy-tales": "Hansel and Gretel, Rapunzel, Snow White and dozens more.",
+  "peter-pan": "The boy who would not grow up takes the Darling children to Neverland.",
+  "wizard-of-oz": "Dorothy, a cyclone, and the yellow brick road to the Emerald City.",
+  "sherlock-holmes": "Twelve cases for the great detective, from A Scandal in Bohemia onward.",
+  "hound-of-the-baskervilles": "A spectral hound haunts the moors and the Baskerville heir.",
+  "man-who-was-thursday": "A poet-detective infiltrates a council of anarchists named for the days of the week.",
+  "woman-in-white": "A drawing teacher meets a mysterious woman on a moonlit road.",
+  "moby-dick": "Captain Ahab hunts the white whale across every ocean.",
+  "around-the-world-80-days": "Phileas Fogg bets his fortune he can circle the globe in eighty days.",
+  "twenty-thousand-leagues": "Captain Nemo's submarine Nautilus beneath the world's seas.",
+  "robinson-crusoe": "A castaway builds a life alone on a desert island.",
+  "rubaiyat": "The quatrains of Omar Khayyám in Edward FitzGerald's famous English version."
+ },
+ "fixes": {
+  "histories-herodotus": {
+   "title": "The History of Herodotus, Vol. 1",
+   "author": "Herodotus, tr. G. C. Macaulay"
+  },
+  "marco-polo-1": {
+   "title": "The Travels of Marco Polo, Vol. 1",
+   "author": "Marco Polo, ed. Henry Yule"
+  },
+  "peloponnesian-war": {
+   "author": "Thucydides, tr. Richard Crawley"
+  },
+  "decline-and-fall-1": {
+   "title": "The Decline and Fall of the Roman Empire, Vol. 1"
+  }
+ },
+ "rules": {
+  "hamlet": "^(ACT [IVX]+|SCENE [IVX]+\\..*)$",
+  "koran-rodwell": "^SURA\\s?\\d*\\s+[IVXLC]+\\.?.*$",
+  "tale-of-two-cities": "^(Book the (First|Second|Third)--.*|[IVXL]+\\. [A-Z].{2,60})$",
+  "sherlock-holmes": "^(ADVENTURE [IVX]+\\. .*|[IVX]+\\. THE ADVENTURE OF .*)$"
+ }
 }
