@@ -52,7 +52,9 @@ Deno.serve(async (req) => {
   if (req.method !== 'POST') return json(405, { error: 'Use POST.' });
 
   // Signed-in readers only: the helper costs money per request.
-  const supa = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_ANON_KEY')!, {
+  const url = Deno.env.get('SUPABASE_URL'), anonKey = Deno.env.get('SUPABASE_ANON_KEY');
+  if (!url || !anonKey) return json(500, { error: 'The helper is not set up on the server.' });
+  const supa = createClient(url, anonKey, {
     global: { headers: { Authorization: req.headers.get('Authorization') ?? '' } },
   });
   const { data: { user } } = await supa.auth.getUser();

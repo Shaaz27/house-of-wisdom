@@ -1,0 +1,84 @@
+# Sets up or updates the Supabase backend. Run it from the Actions tab ("Run workflow").
+# Needs, in Settings > Secrets and variables > Actions:
+#   variable SUPABASE_PROJECT_REF   the project's reference id (Project Settings > General)
+#   secret   SUPABASE_ACCESS_TOKEN  a personal access token (supabase.com/dashboard/account/tokens)
+#   secret   SUPABASE_DB_PASSWORD   the database password chosen when creating the project
+#   secret   ANTHROPIC_API_KEY      optional: switches on the AI reading helper
+name: Deploy backend
+
+on:
+  workflow_dispatch:
+    inputs:
+      upload_books:
+        description: Upload the book texts to storage
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-backend
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+      SUPABASE_DB_PASSWORD: ${{ secrets.SUPABASE_DB_PASSWORD }}
+      PROJECT_REF: ${{ vars.SUPABASE_PROJECT_REF }}
+      SUPABASE_YES: "true"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+
+      - name: Check settings
+        run: |
+          missing=""
+          [ -n "$PROJECT_REF" ] || missing="$missing variable SUPABASE_PROJECT_REF,"
+          [ -n "$SUPABASE_ACCESS_TOKEN" ] || missing="$missing secret SUPABASE_ACCESS_TOKEN,"
+          [ -n "$SUPABASE_DB_PASSWORD" ] || missing="$missing secret SUPABASE_DB_PASSWORD,"
+          if [ -n "$missing" ]; then echo "::error::Add these in Settings > Secrets and variables > Actions:${missing%,}"; exit 1; fi
+
+      - name: Apply database schema and catalog
+        run: npx supabase db push --remote="$PROJECT_REF" --password "$SUPABASE_DB_PASSWORD" --include-seed --yes
+
+      - name: Store the reading helper's Claude key
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          if [ -z "$ANTHROPIC_API_KEY" ]; then echo "No ANTHROPIC_API_KEY secret: the reading helper stays off."; exit 0; fi
+          umask 077
+          f="$(mktemp)"
+          printf 'ANTHROPIC_API_KEY=%s\n' "$ANTHROPIC_API_KEY" > "$f"
+          npx supabase secrets set --remote="$PROJECT_REF" --env-file "$f"
+          rm -f "$f"
+
+      - name: Deploy the reading helper function
+        run: npx supabase functions deploy reading-helper --remote="$PROJECT_REF" --use-api --import-map supabase/functions/deno.json
+
+      - name: Upload books to storage
+        if: inputs.upload_books
+        run: |
+          key="$(npx supabase projects api-keys --remote="$PROJECT_REF" --reveal --output json | node scripts/supabase-key.mjs secret)"
+          echo "::add-mask::$key"
+          VITE_SUPABASE_URL="https://$PROJECT_REF.supabase.co" SUPABASE_SERVICE_ROLE_KEY="$key" npm run upload-books
+
+      - name: App settings
+        run: |
+          anon="$(npx supabase projects api-keys --remote="$PROJECT_REF" --output json | node scripts/supabase-key.mjs public)"
+          {
+            echo "## Backend is ready"
+            echo
+            echo "Put these in the app's \`.env\` (they are public values, safe to ship in the app):"
+            echo
+            echo '```'
+            echo "VITE_SUPABASE_URL=https://$PROJECT_REF.supabase.co"
+            echo "VITE_SUPABASE_ANON_KEY=$anon"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"

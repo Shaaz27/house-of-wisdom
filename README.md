@@ -43,17 +43,15 @@ npm run build     # production build in dist/
 
 ## Connect the backend (Supabase)
 
-1. Create a project at supabase.com.
-2. Apply the schema and catalog (SQL editor, or the Supabase CLI):
-   `supabase/migrations/20261217000000_init.sql`, then `supabase/seed.sql`.
-3. Copy `.env.example` to `.env` and fill `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY` and, for the
-   upload step only, `SUPABASE_SERVICE_ROLE_KEY`.
-4. Upload the books to storage: `npm run upload-books`.
-5. Authentication → Providers: enable **Email**, **Google**, **Apple** and **Facebook** (each needs a
-   client ID/secret from that provider's developer console). Add your site URL and
-   `app.houseofwisdom.shelf://` (mobile) to the redirect allow-list.
-6. `npm run build`. With Supabase configured, books are no longer copied into `dist/`, so the app
-   download stays small; books come from the storage bucket through short-lived signed URLs.
+Follow **[docs/SUPABASE_SETUP.md](docs/SUPABASE_SETUP.md)**: create a Supabase project, add three
+settings to the repository's Actions secrets, and run the **Deploy backend** workflow. It applies
+the schema and catalog, deploys the reading helper and uploads the books, then prints the two
+values for the app's `.env`. With Supabase configured, books are no longer copied into `dist/`, so
+the app stays small; books come from the storage bucket through short-lived signed URLs.
+
+To do it by hand instead: run `supabase/migrations/*.sql` then `supabase/seed.sql` in the SQL
+editor, `npm run upload-books` with `VITE_SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` set, and
+deploy the function as below.
 
 ### Switch on the AI reading helper
 
@@ -62,7 +60,7 @@ The helper runs Claude on the server, so the API key never reaches the app.
 ```bash
 supabase secrets set ANTHROPIC_API_KEY=<your key from console.anthropic.com>
 supabase secrets set HELPER_DAILY_LIMIT=60     # optional; requests per reader per day
-supabase functions deploy reading-helper
+supabase functions deploy reading-helper --use-api --import-map supabase/functions/deno.json
 ```
 
 The migration `20261218000000_reading_helper.sql` adds the per-reader daily counter. Only signed-in
