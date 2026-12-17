@@ -1,5 +1,7 @@
 # House of Wisdom (Shelf)
 
+**Try it:** https://shaaz27.github.io/house-of-wisdom/ · **Android:** APK on the [latest release](https://github.com/Shaaz27/house-of-wisdom/releases/latest)
+
 A lightweight e-library for web, Android and iOS. Readers walk through the doors of the House of
 Wisdom into the Great Hall, where every genre is a walnut shelf of real, readable spines. Tap a
 spine: if the book is on the device it opens; if not, the app asks to download it first. Installed
