@@ -7,7 +7,7 @@ import { getUser, onUserChange, supabase } from './backend';
 export type Shelf = { id: string; name: string; style: ShelfStyle; finish: Finish; books: string[]; system?: 'fav' | 'want' | 'done'; created: number };
 export type Progress = { ch: number; fr: number; pct: number; at: number };
 export type Mark = { ch: number; fr: number; label: string; at: number };
-export type Prefs = { theme: 'paper' | 'sepia' | 'night'; size: number; font: 'serif' | 'sans'; width: 'narrow' | 'wide' };
+export type Prefs = { theme: 'paper' | 'sepia' | 'night'; size: number; font: 'serif' | 'sans'; width: 'narrow' | 'wide'; listenRate?: number; listenVoice?: string };
 export type State = { v: 1; shelves: Shelf[]; progress: Record<string, Progress>; marks: Record<string, Mark[]>; prefs: Prefs; updated: number };
 
 const fresh = (): State => ({

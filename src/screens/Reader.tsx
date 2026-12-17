@@ -9,6 +9,8 @@ import { openBook } from '../components/BookSheet';
 import { Icon, toast } from '../components/ui';
 import { ReadingHelper, SelectionBar, type HelperAsk } from '../components/ReadingHelper';
 import { helperMode } from '../lib/ai';
+import { ListenBar } from '../components/ListenBar';
+import { canSpeak } from '../lib/speech';
 
 const NO_MARKS: never[] = [];
 
@@ -30,6 +32,20 @@ export function Reader({ id }: { id: string }) {
   const [helper, setHelper] = useState(false);
   const [sel, setSel] = useState('');
   const [incoming, setIncoming] = useState<HelperAsk | null>(null);
+  const [listening, setListening] = useState(false);
+  const [speaking, setSpeaking] = useState<number | null>(null);
+
+  // Highlight the paragraph being read aloud and keep it in view.
+  useEffect(() => {
+    const el = scroller.current; if (!el) return;
+    el.querySelectorAll('.speaking').forEach((x) => x.classList.remove('speaking'));
+    if (speaking === null) return;
+    const p = el.querySelectorAll<HTMLElement>('.prose > p, .prose > h3')[speaking];
+    if (!p) return;
+    p.classList.add('speaking');
+    const r = p.getBoundingClientRect(), box = el.getBoundingClientRect();
+    if (r.top < box.top + 40 || r.bottom > box.bottom - 120) p.scrollIntoView({ block: 'center', behavior: 'smooth' });
+  }, [speaking, ch]);
 
   useEffect(() => { let live = true; helperMode().then((m) => live && setAiMode(m)); return () => { live = false; }; }, []);
   useEffect(() => {
@@ -112,6 +128,13 @@ export function Reader({ id }: { id: string }) {
       titlesSoFar: chapters!.slice(0, ch + 1).map((x) => x.title),
     };
   }
+  /** The first paragraph at the top of the screen: where listening starts. */
+  function topParagraph() {
+    const el = scroller.current; if (!el) return 0;
+    const ps = [...el.querySelectorAll<HTMLElement>('.prose > p, .prose > h3')];
+    const i = ps.findIndex((p) => p.offsetTop + p.offsetHeight > el.scrollTop + 20);
+    return Math.max(0, i);
+  }
   function askFromSelection(a: Omit<HelperAsk, 'key'>) {
     setIncoming({ ...a, key: Date.now() }); setHelper(true); setPanel(''); setSel('');
     getSelection()?.removeAllRanges();
@@ -138,6 +161,7 @@ export function Reader({ id }: { id: string }) {
       <header className="reader-bar">
         <button className="icon-btn" onClick={() => navigate('hall')} aria-label="Close book"><Icon name="back" /></button>
         <div className="reader-title"><b>{book.title}</b><span>{c ? `${c.title} · ${ch + 1} of ${chapters!.length}` : 'Opening…'}</span></div>
+        {canSpeak && <button className={'icon-btn' + (listening ? ' marked' : '')} onClick={() => setListening(!listening)} aria-label="Listen" aria-pressed={listening}><Icon name="headphones" /></button>}
         {aiMode && <button className={'icon-btn' + (helper ? ' marked' : '')} onClick={() => { setHelper(!helper); setPanel(''); }} aria-label="Reading helper" aria-expanded={helper}><Icon name="spark" /></button>}
         <button className="icon-btn" onClick={() => setPanel(panel === 'toc' ? '' : 'toc')} aria-label="Contents and bookmarks" aria-expanded={panel === 'toc'}><Icon name="list" /></button>
         <button className="icon-btn" onClick={() => setPanel(panel === 'type' ? '' : 'type')} aria-label="Text settings" aria-expanded={panel === 'type'}><Icon name="type" /></button>
@@ -158,6 +182,12 @@ export function Reader({ id }: { id: string }) {
         </AnimatePresence>
       </div>
       <AnimatePresence>{sel && !helper && <SelectionBar key="sel" text={sel} onAsk={askFromSelection} />}</AnimatePresence>
+      <AnimatePresence>{listening && c && (
+        <ListenBar key="listen" title={book.title} author={book.author} chapterKey={ch} blocks={c.blocks} startAt={topParagraph}
+          onParagraph={setSpeaking}
+          onChapterEnd={() => { if (!chapters || ch >= chapters.length - 1) return false; go(ch + 1); return true; }}
+          onClose={() => { setListening(false); setSpeaking(null); }} />
+      )}</AnimatePresence>
       <AnimatePresence>{helper && chapters && <ReadingHelper key="helper" base={helperBase} incoming={incoming} onClose={() => setHelper(false)} />}</AnimatePresence>
       <footer className="reader-foot"><span>{Math.round(pct * 100)}%</span><div className="bar"><i style={{ width: `${pct * 100}%` }} /></div><span>{c ? `${Math.max(0, Math.round((c.words * (1 - frac)) / 240))} min left in section` : ''}</span></footer>
 

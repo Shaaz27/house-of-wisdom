@@ -326,3 +326,17 @@ a { color: inherit; }
 .sel-bar button { white-space: nowrap; min-height: 40px; padding: 0 14px; border-radius: 999px; border: 0; background: none; color: var(--rbg); font-weight: 600; font-size: 14px; }
 .sel-bar button.on { background: var(--brass); color: #16130f; }
 @media (prefers-reduced-motion: reduce) { .helper-dots i { animation: none; opacity: .6; } }
+
+/* listening */
+.listen { position: absolute; z-index: 5; left: 10px; right: 10px; margin: 0 auto; max-width: 520px; bottom: calc(52px + var(--safe-b)); padding: 8px 10px; border-radius: 22px; background: var(--rink); color: var(--rbg); box-shadow: 0 20px 40px -18px rgba(0,0,0,.6); font-family: var(--ui); }
+.listen .icon-btn { color: var(--rbg); }
+.listen .icon-btn.marked { color: var(--brass); }
+.listen-row { display: flex; align-items: center; justify-content: space-between; gap: 4px; }
+.listen-play { width: 52px; height: 52px; border-radius: 50%; border: 0; background: var(--brass); color: #16130f; display: grid; place-items: center; flex: none; }
+.listen-rate { min-width: 52px; height: 36px; border-radius: 18px; border: 1px solid rgba(255,255,255,.25); background: none; color: inherit; font-weight: 700; font-size: 14px; }
+.reader[data-theme=night] .listen-rate { border-color: rgba(0,0,0,.25); }
+.listen-note { text-align: center; font-size: 12px; opacity: .75; padding-top: 4px; }
+.listen-more { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; padding: 10px 6px 4px; }
+.listen-more label { display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 600; opacity: .9; }
+.listen-more select { height: 40px; border-radius: 10px; border: 0; padding: 0 8px; font-size: 14px; background: var(--rbg); color: var(--rink); }
+.prose .speaking { background: rgba(201,163,106,.22); box-shadow: 0 0 0 6px rgba(201,163,106,.22); border-radius: 4px; transition: background .3s; }
