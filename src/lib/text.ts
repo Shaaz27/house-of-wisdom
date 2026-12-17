@@ -12,6 +12,8 @@ export function paragraphs(body: string): Block[] {
   for (const p of body.split(/\n[ \t]*\n/)) {
     const ls = p.replace(/\s+$/, '').split('\n').filter((l) => l.trim());
     if (!ls.length) continue;
+    // Gutenberg's picture placeholders: [Illustration] or [Illustration: caption].
+    if (ls.length <= 3 && /^\[Illustration[^\]]*\]$/i.test(ls.join(' ').trim())) continue;
     const first = ls[0].trim();
     if (ls.length === 1 && first.length < 60 && first === first.toUpperCase() && /[A-Z]/.test(first)) { out.push({ k: 'h', t: first }); continue; }
     const avg = ls.reduce((s, l) => s + l.trim().length, 0) / ls.length;
@@ -53,16 +55,18 @@ export function fromContents(raw: string): Seg[] | null {
   const headingAt = (k: number) => { const t = lines[k].trim(); return t.length > 0 && t.length < 150 && (k === 0 || !lines[k - 1].trim()); };
   const starts: { line: number; title: string }[] = [];
   let pos = i;
+  // "CHAPTER II. THE OPEN ROAD" in the contents is often just "II." over "THE OPEN ROAD" in the text.
+  const bare = (t: string) => norm(t).replace(/^(chapter|chap|book|part|canto|letter|stave|section)\s+/, '');
   for (const e of entries) {
-    const ne = norm(e);
+    const ne = bare(e);
     if (!ne) continue;
     for (let k = pos; k < lines.length; k++) {
       if (!headingAt(k)) continue;
-      const nl = norm(lines[k]);
+      const nl = bare(lines[k]);
       if (!nl) continue;
       let next = k + 1;
       while (next < lines.length && next < k + 4 && !lines[next].trim()) next++;
-      const joined = next < lines.length && lines[next].trim().length < 90 ? norm(lines[k] + ' ' + lines[next]) : nl;
+      const joined = next < lines.length && lines[next].trim().length < 90 ? bare(lines[k] + ' ' + lines[next]) : nl;
       const same = (h: string) => ne.length < 7 ? h === ne
         : h.startsWith(ne) || (ne.startsWith(h) && h.length >= Math.min(12, ne.length * 0.6)) || (ne.length >= 12 && h.length < ne.length + 20 && h.includes(' ' + ne));
       if (same(nl) || (joined !== nl && ne.length >= 7 && joined.startsWith(ne))) { starts.push({ line: k, title: e }); pos = k + 1; break; }
@@ -73,14 +77,14 @@ export function fromContents(raw: string): Seg[] | null {
 }
 
 /** Chapters start at every line matching a book-specific rule (see content/catalog.source.json). */
-export function fromRule(raw: string, rule: string): Seg[] | null {
+export function fromRule(raw: string, rule: string, merge = true): Seg[] | null {
   const re = new RegExp(rule);
   const lines = raw.split('\n');
-  const starts = lines.flatMap((l, k) => (re.test(l.replace(/\s+$/, '')) ? [{ line: k, title: l.trim() }] : []));
-  return starts.length >= 2 ? build(lines, starts, 0) : null;
+  const starts = lines.flatMap((l, k) => (re.test(l.replace(/\s+$/, '')) ? [{ line: k, title: l.trim().replace(/^§\s*/, '') }] : []));
+  return starts.length >= (merge ? 2 : 1) ? build(lines, starts, 0, merge) : null;
 }
 
-function build(lines: string[], starts: { line: number; title: string }[], from: number): Seg[] {
+function build(lines: string[], starts: { line: number; title: string }[], from: number, merge = true): Seg[] {
   const segs: Seg[] = [];
   const pre = lines.slice(from, starts[0].line).join('\n');
   if (pre.trim().length > 400) segs.push({ title: 'Opening', body: pre });
@@ -92,17 +96,18 @@ function build(lines: string[], starts: { line: number; title: string }[], from:
     const extra = norm(head).length > norm(s.title).length + 2 ? head : '';
     let seg: Seg = { title: s.title, body: [extra, ...lines.slice(s.line + 1, end)].join('\n') };
     if (carry) { seg = { title: `${carry.title} · ${seg.title}`, body: carry.body + '\n\n' + seg.body }; carry = null; }
-    if (seg.body.trim().length < 300 && n + 1 < starts.length) carry = seg; // an act title, a part title
+    if (merge && seg.body.trim().length < 80 && n + 1 < starts.length) carry = seg; // an act title, a part title: a heading with nothing under it
     else segs.push(seg);
   });
   return segs;
 }
 
-export function parseBook(raw: string, opts: { rule?: string; chunkWords?: number } = {}): Chapter[] {
+/** `exact`: the rule's chapters are the book's own (an uploaded EPUB): never merge them. */
+export function parseBook(raw: string, opts: { rule?: string; exact?: boolean; chunkWords?: number } = {}): Chapter[] {
   const chunkWords = opts.chunkWords ?? 3000;
   raw = raw.replace(/\r\n?/g, '\n').replace(/^\uFEFF/, '');
   const heads = [...raw.matchAll(HEAD)];
-  let segs: Seg[] = (opts.rule && fromRule(raw, opts.rule)) || fromContents(raw) || [];
+  let segs: Seg[] = (opts.rule && fromRule(raw, opts.rule, !opts.exact)) || fromContents(raw) || [];
   if (!segs.length && heads.length >= 3) {
     const pre = raw.slice(0, heads[0].index);
     if (pre.trim().length > 400) segs.push({ title: 'Opening', body: pre });
@@ -135,7 +140,8 @@ export function parseBook(raw: string, opts: { rule?: string; chunkWords?: numbe
     if (contents.length) segs.unshift({ title: 'Contents', body: contents.join('\n\n') });
   }
   let chapters: Chapter[];
-  if (segs.length < 3) {
+  // A book's own heading rule (an upload's EPUB chapters, say) is trusted even for 1 or 2 chapters.
+  if (segs.length < 3 && !(opts.rule && segs.length)) {
     const all = paragraphs(raw);
     const parts: Block[][] = [];
     let cur: Block[] = [], w = 0;
@@ -164,5 +170,10 @@ export function parseBook(raw: string, opts: { rule?: string; chunkWords?: numbe
 
 function tidy(t: string) {
   const s = t.replace(/[=_]+/g, ' ').replace(/\s+/g, ' ').trim();
-  return s === s.toUpperCase() && s.length > 3 ? s.charAt(0) + s.slice(1).toLowerCase().replace(/\b([ivxlc]+)\b/g, (m) => m.toUpperCase()) : s;
+  if (s !== s.toUpperCase() || s.length <= 3) {
+    // "Chapter I. the river bank" (a heading cased by an earlier pass): capitalise after the number.
+    return s.replace(/([.:]\s+)([a-z])/g, (_, p, c) => p + c.toUpperCase());
+  }
+  // ALL-CAPS headings become sentence case; Roman numerals stay upper case.
+  return s.toLowerCase().replace(/\b([ivxlc]+)\b/g, (m) => m.toUpperCase()).replace(/(^|[.:!?]\s+|["“(]\s*)([a-z])/g, (_, p, c) => p + c.toUpperCase());
 }

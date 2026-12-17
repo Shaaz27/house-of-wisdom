@@ -5,7 +5,12 @@
 A lightweight e-library for web, Android and iOS. Readers walk through the doors of the House of
 Wisdom into the Great Hall, where every genre is a walnut shelf of real, readable spines. Tap a
 spine: if the book is on the device it opens; if not, the app asks to download it first. Installed
-books read fully offline. Readers can build their own shelves (style, wood finish, books).
+books read fully offline, and any book can be **listened to** (read aloud). Readers can build their
+own shelves (style, wood finish, books) and **upload their own EPUB or TXT books**.
+
+The library holds **1,500 public-domain books: 100 in each of 15 wings** (Literature, History,
+Fantasy & Magic, Poetry, Philosophy, Religion, Romance, War, Fiction, Mythology, Mystery, Adventure,
+Science, Non-fiction, Children), each wing's most-read books on Project Gutenberg.
 
 ## What is in this repository
 
@@ -21,7 +26,12 @@ books read fully offline. Readers can build their own shelves (style, wood finis
 | `src/lib/ai.ts`, `src/components/ReadingHelper.tsx` | The AI reading helper in the reader: explain, define, summarize, recap, quiz, ask |
 | `supabase/functions/reading-helper/` | Edge Function that calls Claude for the helper (streams answers; quizzes as checked JSON) |
 | `supabase/functions/_shared/reading-helper.ts` | The helper's prompts, limits and request checks, shared by the server and the app |
-| `content/books/` | 58 public-domain texts from Project Gutenberg (via the GITenberg mirror), 15 wings |
+| `content/books/` | The 58 bundled public-domain texts (already in storage) |
+| `content/catalog.gutenberg.json`, `public/catalog.json` | The other 1,442 books, and the full catalog the app loads at start-up |
+| `scripts/parse-gutenberg-rdf.py`, `scripts/select-books.mjs` | Pick each wing's 100 most-read books from Gutenberg's official catalog (max 1,500 in all) |
+| `supabase/functions/book-file/` | Fetches a book from Gutenberg the first time anyone opens it, cleans it and keeps it in storage |
+| `src/lib/speech.ts`, `src/components/ListenBar.tsx` | Listening: read-aloud with speed, voice, sleep timer |
+| `src/lib/uploads.ts` | The reader's own EPUB/TXT uploads, kept on the device |
 | `supabase/` | Database migration (tables, row-level security, storage bucket) and generated seed |
 | `scripts/` | Catalog/seed generator and the book uploader |
 | `capacitor.config.ts` | Native Android/iOS wrapper config |
@@ -85,11 +95,17 @@ npx cap add ios       # needs Xcode on a Mac
 npm run cap:sync
 ```
 
-## Adding books
+## Changing the library
 
-Put `<id>.txt` in `content/books/`, add an entry to `content/catalog.raw.json` and a one-line blurb
-in `content/catalog.source.json`, then `npm run catalog` (rebuilds `src/data/catalog.json` and
-`supabase/seed.sql`) and `npm run upload-books`.
+```bash
+curl -O https://www.gutenberg.org/cache/epub/feeds/rdf-files.tar.bz2
+python3 scripts/parse-gutenberg-rdf.py rdf-files.tar.bz2 > catalog-all.json
+npm run select-books -- catalog-all.json   # each wing's 100 most-read books, max 1,500 in all
+npm run catalog                            # public/catalog.json and supabase/seed.sql
+```
+
+Then apply `supabase/seed.sql` (the Deploy backend workflow does). Gutenberg books need no upload:
+the `book-file` function fetches each one the first time a reader opens it and caches it in storage.
 
 ## Decisions (Phase 3)
 

@@ -5,7 +5,7 @@ const ASSETS = self.__ASSETS || [];
 const V = 'how-shell-' + (self.__BUILD || 'dev');
 self.addEventListener('install', (e) => {
   self.skipWaiting();
-  e.waitUntil(caches.open(V).then((c) => c.addAll(['./', './index.html', './manifest.webmanifest', './icon.svg', ...ASSETS])));
+  e.waitUntil(caches.open(V).then((c) => c.addAll(['./', './index.html', './manifest.webmanifest', './icon.svg', './catalog.json', ...ASSETS])));
 });
 self.addEventListener('activate', (e) => e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== V).map((k) => caches.delete(k)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', (e) => {

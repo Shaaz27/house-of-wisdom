@@ -340,3 +340,15 @@ a { color: inherit; }
 .listen-more label { display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 600; opacity: .9; }
 .listen-more select { height: 40px; border-radius: 10px; border: 0; padding: 0 8px; font-size: 14px; background: var(--rbg); color: var(--rink); }
 .prose .speaking { background: rgba(201,163,106,.22); box-shadow: 0 0 0 6px rgba(201,163,106,.22); border-radius: 4px; transition: background .3s; }
+
+/* uploads and long lists */
+.uploads { padding-top: 32px; padding-bottom: 10px; }
+.drop { margin-top: 14px; padding: 20px; border: 1.5px dashed var(--line2); border-radius: 18px; display: flex; flex-wrap: wrap; gap: 14px; align-items: center; background: rgba(255,255,255,.4); }
+.drop.over { border-color: var(--ink); background: #fff; }
+.drop p { flex: 1 1 220px; margin: 0; color: var(--stone); font-size: 14px; }
+.drop p b { display: block; color: var(--ink); font-size: 16px; margin-bottom: 2px; }
+.list-head { display: flex; justify-content: space-between; align-items: baseline; padding-top: 30px; }
+.book-list .more { display: flex; justify-content: center; padding: 18px 0 6px; }
+.boot-fail { max-width: 420px; margin: 20vh auto 0; padding: 24px; text-align: center; font-family: var(--ui); }
+.boot-fail h1 { font: 400 32px/1.1 var(--serif); margin: 0 0 10px; }
+.boot-fail p { color: var(--stone); margin: 0 0 18px; }

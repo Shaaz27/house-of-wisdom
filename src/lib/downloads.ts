@@ -45,7 +45,8 @@ export function download(id: string, onProgress?: (p: number) => void, signal?: 
   if (running) return running;
   const job = (async () => {
     const book = bookById(id);
-    const res = await fetch(await bookUrl(id), { signal });
+    if (book?.uploaded) throw new Error('This upload is no longer on this device.');
+    const res = await fetch(await bookUrl(id, !!book?.bundled), { signal });
     if (res.status === 404) throw new Error('This book is not in the library storage yet. Try another title.');
     if (!res.ok || !res.body) throw new Error(`Download failed (${res.status}). Check your connection and try again.`);
     const total = Number(res.headers.get('content-length')) || book?.bytes || 0;
@@ -71,6 +72,15 @@ export function download(id: string, onProgress?: (p: number) => void, signal?: 
   })().finally(() => active.delete(id));
   active.set(id, job);
   return job;
+}
+
+/** Stores a text the reader brought themselves (an upload) exactly like a downloaded book. */
+export async function saveLocalBook(id: string, text: string) {
+  memText.set(id, text);
+  await tx('text', 'readwrite', (s) => s.put(text, id));
+  const meta: Meta = { id, bytes: new Blob([text]).size, at: Date.now() };
+  await tx('meta', 'readwrite', (s) => s.put(meta));
+  installed.set(id, meta); emit();
 }
 
 export async function readBook(id: string): Promise<string | undefined> {

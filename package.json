@@ -12,12 +12,14 @@
     "test": "vitest run",
     "catalog": "node scripts/build-catalog.mjs && node scripts/build-seed.mjs",
     "upload-books": "node scripts/upload-books.mjs",
-    "cap:sync": "npm run build && cap sync"
+    "cap:sync": "npm run build && cap sync",
+    "select-books": "node scripts/select-books.mjs"
   },
   "dependencies": {
     "@capacitor-community/text-to-speech": "^6.1.0",
     "@capacitor/core": "^7.0.0",
     "@supabase/supabase-js": "^2.45.0",
+    "jszip": "^3.10.1",
     "motion": "^12.0.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"

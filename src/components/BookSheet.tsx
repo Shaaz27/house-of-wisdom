@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { bookById, readTime, sizeLabel, spineLook, wingById, yearLabel } from '../lib/catalog';
 import { download, removeBook, useInstalled } from '../lib/downloads';
+import { removeUpload } from '../lib/uploads';
 import { isOnShelf, toggleOnShelf, useLibrary } from '../lib/store';
 import { navigate } from '../lib/router';
 import { Icon, toast } from './ui';
@@ -76,7 +77,7 @@ export function BookSheet() {
             <div className="sheet-head">
               <Cover id={book.id} pull />
               <div className="sheet-meta">
-                <div className="eyebrow">{wingById(book.wing)?.name} · {yearLabel(book.year)}</div>
+                <div className="eyebrow">{[book.uploaded ? 'Your upload' : wingById(book.wing)?.name, yearLabel(book.year)].filter(Boolean).join(' · ')}</div>
                 <h2>{book.title}</h2>
                 <div className="muted">{book.author}</div>
                 <div className="muted small">{readTime(book.words)} read · {sizeLabel(book.bytes)}</div>
@@ -133,7 +134,7 @@ export function BookSheet() {
                 </motion.div>
               )}
             </AnimatePresence>
-            {isIn && <button className="btn link danger" onClick={() => { removeBook(book.id); toast('Download removed'); }}>Remove download</button>}
+            {isIn && <button className="btn link danger" onClick={() => { if (book.uploaded) { closeBook(); removeUpload(book.id); toast('Upload deleted'); } else { removeBook(book.id); toast('Download removed'); } }}>{book.uploaded ? 'Delete upload' : 'Remove download'}</button>}
           </motion.section>
         </div>
       )}

@@ -67,7 +67,7 @@ export function Reader({ id }: { id: string }) {
     if (!installed.has(id)) return;
     readBook(id).then((t) => {
       if (!live || !t) return;
-      const c = parseBook(t, { rule: book?.rule });
+      const c = parseBook(t, { rule: book?.rule, exact: book?.uploaded });
       const p = getState().progress[id];
       setChapters(c);
       setCh(Math.min(p?.ch || 0, c.length - 1));

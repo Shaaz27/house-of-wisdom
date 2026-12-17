@@ -59,8 +59,11 @@ jobs:
           npx supabase secrets set --remote="$PROJECT_REF" --env-file "$f"
           rm -f "$f"
 
-      - name: Deploy the reading helper function
-        run: npx supabase functions deploy reading-helper --remote="$PROJECT_REF" --use-api --import-map supabase/functions/deno.json
+      - name: Deploy the Edge Functions
+        run: |
+          npx supabase functions deploy reading-helper --remote="$PROJECT_REF" --use-api --import-map supabase/functions/deno.json
+          # book-file serves guests too, so it checks its own input instead of requiring a sign-in.
+          npx supabase functions deploy book-file --remote="$PROJECT_REF" --use-api --no-verify-jwt --import-map supabase/functions/deno.json
 
       - name: Upload books to storage
         if: inputs.upload_books

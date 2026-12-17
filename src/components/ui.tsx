@@ -35,6 +35,7 @@ const P: Record<string, string> = {
   play: 'M7 4.5v15l12-7.5z', pause: 'M7 5h3.5v14H7zM13.5 5H17v14h-3.5z',
   rewind: 'M11 7l-6 5 6 5zM19 7l-6 5 6 5z', forward: 'M13 7l6 5-6 5zM5 7l6 5-6 5z',
   sliders: 'M4 7h10M18 7h2M4 17h4M12 17h8M14 4v6M8 14v6',
+  upload: 'M12 16V4M7 9l5-5 5 5M5 20h14',
   spark: 'M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8zM19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z', shelfAdd: 'M4 19h16M6 15V7M10 15V5M14 9v6M18 9v6M12 9h8',
 };
 export function Icon({ name, size = 22, fill, ...p }: { name: keyof typeof P | string; size?: number; fill?: string } & SVGProps<SVGSVGElement>) {

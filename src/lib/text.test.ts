@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import fs from 'node:fs';
 import { parseBook, paragraphs } from './text';
-import data from '../data/catalog.json';
+const data = JSON.parse(fs.readFileSync('public/catalog.json', 'utf8')) as { books: { id: string; words: number; bundled?: boolean; rule?: string }[] };
 
 describe('paragraphs', () => {
   it('joins hard-wrapped prose and keeps verse line breaks', () => {
@@ -29,7 +29,7 @@ describe('parseBook', () => {
     expect(text).toContain('short two');
   });
   it('parses every bundled book into readable chapters without dropping words', () => {
-    for (const b of data.books) {
+    for (const b of data.books.filter((x) => x.bundled)) {
       const raw = fs.readFileSync(`content/books/${b.id}.txt`, 'utf8');
       const ch = parseBook(raw, { rule: (b as { rule?: string }).rule });
       expect(ch.length, b.id).toBeGreaterThan(0);
@@ -38,5 +38,12 @@ describe('parseBook', () => {
       expect(words / b.words, b.id).toBeGreaterThan(0.9);
       expect(Math.max(...ch.map((c) => c.words)), b.id).toBeLessThan(14000);
     }
+  });
+});
+
+describe('uploads', () => {
+  it('uses an EPUB upload\'s own chapters, even when there are only two', () => {
+    const t = '§ The First Light\n\nThe lantern keeper climbed the tower.\n\n§ A Ship in the Fog\n\nShe rang the bell all night.\n';
+    expect(parseBook(t, { rule: '^§ .+$', exact: true }).map((c) => c.title)).toEqual(['The First Light', 'A Ship in the Fog']);
   });
 });

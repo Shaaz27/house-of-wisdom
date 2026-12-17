@@ -1,6 +1,8 @@
-import { useState } from 'react';
+import { useRef, useState, type DragEvent } from 'react';
 import { motion } from 'motion/react';
-import { BOOKS, FINISHES, SHELF_STYLES, bookById, spineLook, type Finish, type ShelfStyle } from '../lib/catalog';
+import { BOOKS, FINISHES, SHELF_STYLES, bookById, sizeLabel, spineLook, uploadedBooks, type Finish, type ShelfStyle } from '../lib/catalog';
+import { addUpload, removeUpload, useUploads } from '../lib/uploads';
+import { Cover, openBook } from '../components/BookSheet';
 import { createShelf, deleteShelf, updateShelf, useLibrary, type Shelf as ShelfT } from '../lib/store';
 import { navigate } from '../lib/router';
 import { Shelf } from '../components/Shelf';
@@ -36,7 +38,52 @@ export function Shelves() {
         ))}
         <a href="#/shelves/new" className="shelf-card new"><span className="plus"><Icon name="plus" /></span><b>New shelf</b></a>
       </div>
+      <Uploads />
     </Page>
+  );
+}
+
+/** The reader's own books: EPUB or TXT files, read and kept on this device only. */
+function Uploads() {
+  const uploads = useUploads();
+  const input = useRef<HTMLInputElement>(null);
+  const [busy, setBusy] = useState('');
+  const [over, setOver] = useState(false);
+  const [sure, setSure] = useState('');
+  async function take(picked: FileList | File[]) {
+    const files = Array.from(picked); // the input is cleared right after, which empties its FileList
+    let last = '';
+    for (const f of files) {
+      setBusy(`Adding “${f.name}”…`);
+      try { last = (await addUpload(f)).id; toast(`Added “${bookById(last)?.title}”`); }
+      catch (e) { toast((e as Error).message); }
+    }
+    setBusy('');
+    if (last && files.length === 1) openBook(last);
+  }
+  const drop = (e: DragEvent) => { e.preventDefault(); setOver(false); if (e.dataTransfer.files.length) take(e.dataTransfer.files); };
+  return (
+    <section className="pad uploads">
+      <h2 className="display sm">Your own books</h2>
+      <div className={'drop' + (over ? ' over' : '')} onDragOver={(e) => { e.preventDefault(); setOver(true); }} onDragLeave={() => setOver(false)} onDrop={drop}>
+        <Icon name="upload" size={30} />
+        <p><b>Upload a book</b>EPUB or TXT. It stays on this device and reads offline, with listening and bookmarks. Copy-protected (DRM) books cannot be opened.</p>
+        <button className="btn dark" onClick={() => input.current?.click()} disabled={!!busy}>{busy || 'Choose files'}</button>
+        <input ref={input} type="file" accept=".epub,.txt,application/epub+zip,text/plain" multiple hidden onChange={(e) => { if (e.target.files) take(e.target.files); e.target.value = ''; }} />
+      </div>
+      {uploads.length > 0 && (
+        <ul className="book-list">
+          {uploads.map((b) => (
+            <li key={b.id} className="book-row static">
+              <button className="row grow plain" onClick={() => openBook(b.id)}><Cover id={b.id} w={40} /><span className="grow"><b>{b.title}</b><span className="muted small">{b.author} · {sizeLabel(b.bytes)}</span></span></button>
+              <button className="icon-btn" aria-label={sure === b.id ? `Tap again to delete ${b.title}` : `Delete ${b.title}`} onClick={() => { if (sure !== b.id) { setSure(b.id); toast('Tap the bin again to delete'); return; } removeUpload(b.id); setSure(''); toast('Upload deleted'); }}>
+                <Icon name="trash" size={19} style={sure === b.id ? { color: 'var(--danger)' } : undefined} />
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
+    </section>
   );
 }
 
@@ -47,7 +94,9 @@ export function ShelfEditor({ id }: { id?: string }) {
   const [finish, setFinish] = useState<Finish>(existing?.finish || 'walnut');
   const [picked, setPicked] = useState<string[]>(existing?.books || []);
   const [q, setQ] = useState('');
-  const matches = BOOKS.filter((b) => !q || (b.title + ' ' + b.author).toLowerCase().includes(q.toLowerCase()));
+  // The library has 1,500 books: show picked books first, then up to 40 matches.
+  const pool = [...uploadedBooks(), ...BOOKS];
+  const matches = [...picked.map((p) => bookById(p)!).filter(Boolean), ...pool.filter((b) => !picked.includes(b.id) && (!q || (b.title + ' ' + b.author).toLowerCase().includes(q.toLowerCase()))).slice(0, 40)];
 
   function save() {
     const n = name.trim() || 'Untitled shelf';

@@ -16,13 +16,28 @@ export function supabase(): Promise<SupabaseClient> | null {
   return clientP;
 }
 
-/** Where to download a book's text from. */
-export async function bookUrl(id: string): Promise<string> {
+/**
+ * Where to download a book's text from. The 58 bundled books are in storage already; the other
+ * books go through the book-file Edge Function, which fetches each from Project Gutenberg once
+ * and keeps it in storage.
+ */
+export async function bookUrl(id: string, bundled: boolean): Promise<string> {
   const c = await supabase();
-  if (!c) return `./books/${encodeURIComponent(id)}.txt`;
-  const { data, error } = await c.storage.from(BUCKET).createSignedUrl(`${id}.txt`, 3600);
-  if (error || !data) throw new Error(error?.message || 'Could not reach the library storage');
-  return data.signedUrl;
+  if (!c) {
+    if (bundled) return `./books/${encodeURIComponent(id)}.txt`;
+    throw new Error('This book comes from the online library, which this demo is not connected to.');
+  }
+  if (bundled) {
+    const { data, error } = await c.storage.from(BUCKET).createSignedUrl(`${id}.txt`, 3600);
+    if (error || !data) throw new Error('Could not reach the library storage. Check your connection.');
+    return data.signedUrl;
+  }
+  const { data, error } = await c.functions.invoke<{ url?: string; error?: string }>('book-file', { body: { id } });
+  if (error || !data?.url) {
+    const msg = (await (error as { context?: Response } | null)?.context?.json?.().catch(() => null))?.error;
+    throw new Error(msg || data?.error || 'Could not get the book. Check your connection and try again.');
+  }
+  return data.url;
 }
 
 /* ---------------- accounts ---------------- */

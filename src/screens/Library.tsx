@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { BOOKS, ERAS, LENGTHS, WINGS, bookById, booksInWing, readTime, sizeLabel, wingById, yearLabel } from '../lib/catalog';
+import { BOOKS, ERAS, LENGTHS, WINGS, bookById, booksInWing, readTime, sizeLabel, uploadedBooks, wingById, yearLabel, type Book } from '../lib/catalog';
+import { useUploads } from '../lib/uploads';
 import { useInstalled } from '../lib/downloads';
 import { lastRead, useLibrary } from '../lib/store';
 import { useUser } from '../lib/backend';
@@ -21,7 +22,8 @@ export function Hall() {
   const [tab, setTab] = useState<'wings' | 'installed'>('wings');
   const last = lastRead(lib);
   const lastBook = last && bookById(last[0]);
-  const inst = BOOKS.filter((b) => installed.has(b.id));
+  const uploads = useUploads();
+  const inst = [...uploads, ...BOOKS].filter((b) => installed.has(b.id));
 
   return (
     <Page className="hall">
@@ -66,9 +68,9 @@ export function Hall() {
               <section key={w.id} className="wing-section pad">
                 <div className="section-head">
                   <div><h2 className="display sm">{w.name}</h2><div className="muted small">{w.note}</div></div>
-                  <a href={`#/wing/${w.id}`} className="see-all">See all<Icon name="arrow" size={14} /></a>
+                  <a href={`#/wing/${w.id}`} className="see-all">See all {booksInWing(w.id).length}<Icon name="arrow" size={14} /></a>
                 </div>
-                <Shelf books={booksInWing(w.id)} style={w.shelf} ctx={`hall-${w.id}`} />
+                <Shelf books={booksInWing(w.id).slice(0, 14)} style={w.shelf} ctx={`hall-${w.id}`} />
               </section>
             ))}
             <p className="pad muted small hint">Tap any spine. Books on this device open at once; others ask to download first. Texts are public-domain editions from Project Gutenberg.</p>
@@ -96,19 +98,31 @@ export function WingPage({ id }: { id: string }) {
         <h1 className="display">{w.name}</h1>
         <p className="muted">{w.note}</p>
       </div>
-      <div className="pad wing-section"><Shelf books={books} style={w.shelf} ctx={`wing-${id}`} /></div>
-      <ul className="book-list pad">
-        {books.map((b) => (
-          <li key={b.id}>
-            <button className="book-row" onClick={() => openBook(b.id)}>
-              <Cover id={b.id} w={44} />
-              <span className="grow"><b>{b.title}</b><span className="muted small">{b.author} · {yearLabel(b.year)}</span><span className="muted small">{readTime(b.words)} · {sizeLabel(b.bytes)}</span></span>
-              {installed.has(b.id) ? <span className="ok-chip"><Icon name="check" size={14} />On device</span> : <span className="dl-chip" aria-label="Download"><Icon name="download" size={18} /></span>}
-            </button>
-          </li>
-        ))}
-      </ul>
+      <div className="pad wing-section"><Shelf books={books.slice(0, 30)} style={w.shelf} ctx={`wing-${id}`} /></div>
+      <div className="pad list-head"><h2 className="display sm">All {books.length} books</h2><span className="muted small">Most read first</span></div>
+      <BookList books={books} installed={installed} />
     </Page>
+  );
+}
+
+/** A long list of books, shown 30 at a time. */
+export function BookList({ books, installed, empty }: { books: Book[]; installed: Map<string, unknown>; empty?: string }) {
+  const [shown, setShown] = useState(30);
+  useEffect(() => setShown(30), [books]);
+  return (
+    <ul className="book-list pad">
+      {books.slice(0, shown).map((b, i) => (
+        <motion.li key={b.id} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: Math.min(i % 30, 12) * 0.02 }}>
+          <button className="book-row" onClick={() => openBook(b.id)}>
+            <Cover id={b.id} w={44} />
+            <span className="grow"><b>{b.title}</b><span className="muted small">{[b.author, yearLabel(b.year)].filter(Boolean).join(' · ')}</span><span className="muted small">{[b.uploaded ? 'Your upload' : wingById(b.wing)?.name, readTime(b.words), sizeLabel(b.bytes)].filter(Boolean).join(' · ')}</span></span>
+            {installed.has(b.id) ? <span className="ok-chip"><Icon name="check" size={14} />On device</span> : <span className="dl-chip" aria-label="Download"><Icon name="download" size={18} /></span>}
+          </button>
+        </motion.li>
+      ))}
+      {!books.length && <li className="empty">{empty || 'No books here yet.'}</li>}
+      {books.length > shown && <li className="more"><button className="btn" onClick={() => setShown(shown + 30)}>Show {Math.min(30, books.length - shown)} more of {books.length - shown}</button></li>}
+    </ul>
   );
 }
 
@@ -121,6 +135,7 @@ export function Search() {
   const [sort, setSort] = useState<'relevance' | 'title' | 'year' | 'short'>('relevance');
   const [open, setOpen] = useState(false);
   const installed = useInstalled();
+  const uploads = useUploads();
   useEffect(() => {
     if (!open) return;
     const k = (e: KeyboardEvent) => { if (e.key === 'Escape') setOpen(false); };
@@ -131,15 +146,15 @@ export function Search() {
   const results = useMemo(() => {
     const t = q.trim().toLowerCase();
     const score = (s: string) => (t ? (s.toLowerCase().startsWith(t) ? 3 : s.toLowerCase().includes(t) ? 2 : 0) : 1);
-    let r = BOOKS.map((b) => ({ b, s: Math.max(score(b.title) * 2, score(b.author) * 1.5, t && b.blurb.toLowerCase().includes(t) ? 1 : 0, t && wingById(b.wing)!.name.toLowerCase().includes(t) ? 1 : 0) }))
+    let r = [...uploadedBooks(), ...BOOKS].map((b) => ({ b, s: Math.max(score(b.title) * 2, score(b.author) * 1.5, t && b.blurb.toLowerCase().includes(t) ? 1 : 0, t && (wingById(b.wing)?.name ?? '').toLowerCase().includes(t) ? 1 : 0) }))
       .filter((x) => x.s > 0)
       .filter((x) => !wings.length || wings.includes(x.b.wing))
-      .filter((x) => !era || ERAS.find((e) => e.id === era)!.test(x.b.year))
+      .filter((x) => !era || (x.b.year != null && ERAS.find((e) => e.id === era)!.test(x.b.year)))
       .filter((x) => !len || LENGTHS.find((e) => e.id === len)!.test(x.b.words))
       .filter((x) => !onlyInst || installed.has(x.b.id));
-    r = r.sort((a, b) => sort === 'title' ? a.b.title.localeCompare(b.b.title) : sort === 'year' ? a.b.year - b.b.year : sort === 'short' ? a.b.words - b.b.words : b.s - a.s || a.b.title.localeCompare(b.b.title));
+    r = r.sort((a, b) => sort === 'title' ? a.b.title.localeCompare(b.b.title) : sort === 'year' ? (a.b.year ?? 9999) - (b.b.year ?? 9999) : sort === 'short' ? a.b.words - b.b.words : b.s - a.s || a.b.title.localeCompare(b.b.title));
     return r.map((x) => x.b);
-  }, [q, wings, era, len, onlyInst, sort, installed]);
+  }, [q, wings, era, len, onlyInst, sort, installed, uploads]);
 
   const chip = (on: boolean, label: string, fn: () => void, key?: string) => (
     <button key={key || label} className={'chip' + (on ? ' on' : '')} aria-pressed={on} onClick={fn}>{label}</button>
@@ -165,18 +180,7 @@ export function Search() {
           </select>
         </label>
       </div>
-      <ul className="book-list pad">
-        {results.map((b, i) => (
-          <motion.li key={b.id} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: Math.min(i, 12) * 0.02 }}>
-            <button className="book-row" onClick={() => openBook(b.id)}>
-              <Cover id={b.id} w={44} />
-              <span className="grow"><b>{b.title}</b><span className="muted small">{b.author}</span><span className="muted small">{wingById(b.wing)?.name} · {sizeLabel(b.bytes)}</span></span>
-              {installed.has(b.id) ? <span className="ok-chip"><Icon name="check" size={14} />On device</span> : <span className="dl-chip" aria-label="Download"><Icon name="download" size={18} /></span>}
-            </button>
-          </motion.li>
-        ))}
-        {!results.length && <li className="empty">No books match. Try fewer filters or another word.</li>}
-      </ul>
+      <BookList books={results} installed={installed} empty="No books match. Try fewer filters or another word." />
 
       <AnimatePresence>
         {open && (

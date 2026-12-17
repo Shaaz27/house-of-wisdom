@@ -1,4 +1,5 @@
 import { BOOKS, sizeLabel } from '../lib/catalog';
+import { useUploads } from '../lib/uploads';
 import { removeBook, storageUsed, useInstalled } from '../lib/downloads';
 import { hasCloud, signOut, useUser } from '../lib/backend';
 import { useLibrary } from '../lib/store';
@@ -9,7 +10,8 @@ export function Profile() {
   const user = useUser();
   const installed = useInstalled();
   const lib = useLibrary((s) => s);
-  const inst = BOOKS.filter((b) => installed.has(b.id));
+  const uploads = useUploads();
+  const inst = [...uploads, ...BOOKS].filter((b) => installed.has(b.id));
   const finished = lib.shelves.find((s) => s.system === 'done')?.books.length || 0;
   return (
     <Page className="profile">

@@ -13,6 +13,12 @@
    "shelf": "stagger"
   },
   {
+   "id": "fantasy",
+   "name": "Fantasy & Magic",
+   "note": "Wizards, fairies and other worlds",
+   "shelf": "curve"
+  },
+  {
    "id": "poetry",
    "name": "Poetry",
    "note": "Verse and song",
@@ -73,15 +79,9 @@
    "shelf": "cubby"
   },
   {
-   "id": "biography",
-   "name": "Biography",
-   "note": "Lives in their own words",
-   "shelf": "ledge"
-  },
-  {
    "id": "nonfiction",
    "name": "Non-fiction",
-   "note": "Essays and arguments",
+   "note": "Essays, lives and arguments",
    "shelf": "curve"
   },
   {

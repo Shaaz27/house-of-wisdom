@@ -1,19 +1,42 @@
-import data from '../data/catalog.json';
-
 export type ShelfStyle = 'curve' | 'stagger' | 'ledge' | 'cubby';
 export type Finish = 'walnut' | 'oak' | 'ebony' | 'chalk';
 
 export interface Wing { id: string; name: string; note: string; shelf: ShelfStyle }
 export interface Book {
-  id: string; gutenbergId: number; title: string; author: string; year: number;
+  id: string; gutenbergId?: number; title: string; author: string; year: number | null;
   wing: string; blurb: string; words: number; bytes: number;
+  /** One of the 58 books whose text ships with the repository (content/books). */
+  bundled?: boolean;
+  /** A book the reader uploaded: it lives only on this device. */
+  uploaded?: boolean;
   /** Optional regular expression for chapter headings, for books whose contents page cannot be matched. */
   rule?: string;
 }
 
-export const WINGS: Wing[] = data.wings as Wing[];
-export const BOOKS: Book[] = data.books as Book[];
-const byId = new Map(BOOKS.map((b) => [b.id, b]));
+// The catalog is a file the app loads at start-up (public/catalog.json, built by
+// scripts/build-catalog.mjs), so 1,500 books do not weigh down the app's code.
+// These are live bindings: they are filled by loadCatalog() before the app renders.
+export let WINGS: Wing[] = [];
+export let BOOKS: Book[] = [];
+let byId = new Map<string, Book>();
+let uploads: Book[] = [];
+
+export async function loadCatalog(url = './catalog.json') {
+  const res = await fetch(url);
+  if (!res.ok) throw new Error(`Could not load the library (${res.status}).`);
+  const d = (await res.json()) as { wings: Wing[]; books: Book[] };
+  WINGS = d.wings;
+  BOOKS = d.books;
+  index();
+}
+/** For tests and tools that already hold the catalog. */
+export function setCatalog(d: { wings: Wing[]; books: Book[] }) { WINGS = d.wings; BOOKS = d.books; index(); }
+function index() { byId = new Map([...BOOKS, ...uploads].map((b) => [b.id, b])); }
+
+/** Books the reader uploaded (kept by src/lib/uploads.ts). */
+export function setUploads(list: Book[]) { uploads = list; index(); }
+export const uploadedBooks = () => uploads;
+
 export const bookById = (id: string) => byId.get(id);
 export const wingById = (id: string) => WINGS.find((w) => w.id === id);
 export const booksInWing = (id: string) => BOOKS.filter((b) => b.wing === id);
@@ -59,7 +82,7 @@ export function readTime(words: number) {
   const m = Math.round(words / 240);
   return m < 60 ? `${m} min` : `${Math.round(m / 60)} h`;
 }
-export const yearLabel = (y: number) => (y < 0 ? `${-y} BC` : y < 1000 ? `AD ${y}` : `${y}`);
+export const yearLabel = (y: number | null) => (y == null ? '' : y < 0 ? `${-y} BC` : y < 1000 ? `AD ${y}` : `${y}`);
 
 export const ERAS = [
   { id: 'ancient', name: 'Ancient', test: (y: number) => y < 500 },
