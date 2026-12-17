@@ -70,6 +70,11 @@ the current section up to what is on screen, so answers never spoil what comes l
 recommended fallback model if a request is declined. Without a backend the helper button is hidden
 (except in a claude.ai preview, which uses the page's built-in Claude access).
 
+## Releases
+
+The web app publishes to GitHub Pages and the Android APK builds on every push to `main`; tag `v*` to
+make a GitHub Release with the APK. See **[docs/RELEASE.md](docs/RELEASE.md)**.
+
 ## Mobile apps
 
 ```bash

@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">House of Wisdom</string>
+    <string name="title_activity_main">House of Wisdom</string>
+    <string name="package_name">app.houseofwisdom.shelf</string>
+    <string name="custom_url_scheme">app.houseofwisdom.shelf</string>
+</resources>

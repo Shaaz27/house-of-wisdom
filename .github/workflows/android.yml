@@ -1,0 +1,50 @@
+# Builds the Android app (an APK you can install on a phone).
+# Every push to main: the APK is attached to the run as "house-of-wisdom-android".
+# A tag like v0.1.0: the APK is also attached to a GitHub Release.
+# These are debug-signed test builds; Play Store releases need an upload key (see docs/RELEASE.md).
+name: Android app
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: gradle/actions/setup-gradle@v4
+      - run: npm ci
+      - run: npm run build
+      - run: npx cap sync android
+      - name: Build APK
+        working-directory: android
+        run: ./gradlew assembleDebug --no-daemon
+      - name: Name the APK
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          [ "$GITHUB_REF_TYPE" = tag ] || version="main-${GITHUB_SHA::7}"
+          mkdir -p out
+          cp android/app/build/outputs/apk/debug/app-debug.apk "out/house-of-wisdom-$version.apk"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: house-of-wisdom-android
+          path: out/*.apk
+      - name: Attach to a release
+        if: github.ref_type == 'tag'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" out/*.apk --title "House of Wisdom $GITHUB_REF_NAME" --generate-notes

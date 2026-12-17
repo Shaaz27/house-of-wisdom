@@ -22,7 +22,9 @@ function preview(): Promise<Sample | null> {
 
 /** Which helper this build can use, if any. */
 export async function helperMode(): Promise<'cloud' | 'preview' | null> {
-  if (hasCloud) return 'cloud';
+  // With a backend the helper needs the ANTHROPIC_API_KEY secret on the server: switch the button on
+  // with VITE_READING_HELPER=on once that secret is set (docs/SUPABASE_SETUP.md).
+  if (hasCloud) return import.meta.env.VITE_READING_HELPER === 'on' ? 'cloud' : null;
   return (await preview()) ? 'preview' : null;
 }
 
