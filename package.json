@@ -1,7 +1,7 @@
 {
   "name": "house-of-wisdom",
   "private": true,
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Shelf: House of Wisdom, a lightweight e-library with installable books, custom shelves and offline reading.",
   "type": "module",
   "scripts": {
