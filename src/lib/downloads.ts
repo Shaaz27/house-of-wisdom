@@ -46,7 +46,8 @@ export function download(id: string, onProgress?: (p: number) => void, signal?: 
   const job = (async () => {
     const book = bookById(id);
     const res = await fetch(await bookUrl(id), { signal });
-    if (!res.ok || !res.body) throw new Error(`Download failed (${res.status})`);
+    if (res.status === 404) throw new Error('This book is not in the library storage yet. Try another title.');
+    if (!res.ok || !res.body) throw new Error(`Download failed (${res.status}). Check your connection and try again.`);
     const total = Number(res.headers.get('content-length')) || book?.bytes || 0;
     const reader = res.body.getReader();
     const parts: Uint8Array[] = [];

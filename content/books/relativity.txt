@@ -10,8 +10,6 @@ Source: Relativity: The Special and General Theory (1920)
 Publisher: Methuen & Co Ltd
 First Published: December, 1916
 Translated: Robert W. Lawson (Authorised translation)
-Transcription/Markup: Brian Basgen <brian@marxists.org>
-Transcription to text: Gregory B. Newby <gbnewby@petascale.org>
 Thanks to: Einstein Reference Archive (marxists.org)
 The Einstein Reference Archive is online at:
 http://www.marxists.org/reference/archive/einstein/index.htm

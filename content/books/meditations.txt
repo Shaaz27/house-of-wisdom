@@ -49,7 +49,6 @@ This text was scanned by J. Boulton using Textbridge OCR. The Greek
 portions of the text have been added by hand and they will require the
 standard "Symbol" font "symbol.ttf" to be installed in the system fonts
 folder. This is a standard Windows font, so should be present on most
-systems. To contact the scanner e-mail: magicjon@ic24.net INTRODUCTION
 This is the Plain Text version, see medma10h.txt or .zip for the HTML
 version with the various symbols mentioned above.
 

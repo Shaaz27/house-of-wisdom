@@ -109,8 +109,6 @@ because I know that someone with a background in Chinese can do a
 better job than I did; any such attempt would be welcomed.
 
                               Bob Sutton
-                              al876@cleveland.freenet.edu
-                              bobs@gnu.ai.mit.edu
 
 -----------------------------------------------------------------
 INTRODUCTION

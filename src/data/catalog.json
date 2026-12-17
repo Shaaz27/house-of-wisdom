@@ -199,8 +199,8 @@
    "year": -500,
    "wing": "war",
    "blurb": "Sun Tzu's thirteen short chapters on strategy, deception and winning without fighting.",
-   "words": 54046,
-   "bytes": 315685
+   "words": 54044,
+   "bytes": 315577
   },
   {
    "id": "red-badge-of-courage",
@@ -430,8 +430,8 @@
    "year": 180,
    "wing": "philosophy",
    "blurb": "The Roman emperor's private notes to himself on calm, duty and mortality.",
-   "words": 72027,
-   "bytes": 398634
+   "words": 72019,
+   "bytes": 398563
   },
   {
    "id": "republic",
@@ -496,8 +496,8 @@
    "year": 1794,
    "wing": "poetry",
    "blurb": "Blake's paired poems of childhood wonder and its loss.",
-   "words": 5603,
-   "bytes": 32772
+   "words": 5590,
+   "bytes": 32663
   },
   {
    "id": "origin-of-species",
@@ -518,8 +518,8 @@
    "year": 1920,
    "wing": "science",
    "blurb": "Einstein's own popular explanation of special and general relativity.",
-   "words": 31556,
-   "bytes": 187113
+   "words": 31545,
+   "bytes": 186993
   },
   {
    "id": "war-of-the-worlds",
@@ -716,8 +716,8 @@
    "year": 1719,
    "wing": "adventure",
    "blurb": "A castaway builds a life alone on a desert island.",
-   "words": 120825,
-   "bytes": 625631
+   "words": 120823,
+   "bytes": 625608
   },
   {
    "id": "rubaiyat",
