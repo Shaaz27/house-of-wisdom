@@ -1,0 +1,23 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+      - name: Bundle size budget (250 KB gzipped JavaScript)
+        run: |
+          size=$(cat dist/assets/*.js | gzip -c | wc -c)
+          echo "JavaScript: $((size / 1024)) KB gzipped"
+          test "$size" -lt 256000

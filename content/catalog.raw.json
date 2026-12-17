@@ -1,0 +1,582 @@
+[
+{
+"id": "pride-and-prejudice",
+"gid": 1342,
+"title": "Pride and Prejudice",
+"author": "Jane Austen",
+"year": 1813,
+"genre": "romance",
+"bytes": 691843,
+"words": 121567
+},
+{
+"id": "sense-and-sensibility",
+"gid": 161,
+"title": "Sense and Sensibility",
+"author": "Jane Austen",
+"year": 1811,
+"genre": "romance",
+"bytes": 673795,
+"words": 118579
+},
+{
+"id": "persuasion",
+"gid": 105,
+"title": "Persuasion",
+"author": "Jane Austen",
+"year": 1817,
+"genre": "romance",
+"bytes": 466854,
+"words": 83283
+},
+{
+"id": "jane-eyre",
+"gid": 1260,
+"title": "Jane Eyre",
+"author": "Charlotte Brontë",
+"year": 1847,
+"genre": "romance",
+"bytes": 1029898,
+"words": 185455
+},
+{
+"id": "wuthering-heights",
+"gid": 768,
+"title": "Wuthering Heights",
+"author": "Emily Brontë",
+"year": 1847,
+"genre": "romance",
+"bytes": 649779,
+"words": 115899
+},
+{
+"id": "histories-herodotus",
+"gid": 2707,
+"title": "The History of Herodotus, Vol. 1",
+"author": "Herodotus",
+"year": -430,
+"genre": "history",
+"bytes": 880632,
+"words": 162433
+},
+{
+"id": "peloponnesian-war",
+"gid": 7142,
+"title": "History of the Peloponnesian War",
+"author": "Thucydides",
+"year": -400,
+"genre": "history",
+"bytes": 1180635,
+"words": 205022
+},
+{
+"id": "decline-and-fall-1",
+"gid": 731,
+"title": "The Decline and Fall of the Roman Empire, Vol. 1",
+"author": "Edward Gibbon",
+"year": 1776,
+"genre": "history",
+"bytes": 1605968,
+"words": 265788
+},
+{
+"id": "marco-polo-1",
+"gid": 10636,
+"title": "The Travels of Marco Polo, Vol. 1",
+"author": "Marco Polo",
+"year": 1300,
+"genre": "history",
+"bytes": 1966942,
+"words": 335914
+},
+{
+"id": "art-of-war",
+"gid": 132,
+"title": "The Art of War",
+"author": "Sun Tzu",
+"year": -500,
+"genre": "war",
+"bytes": 315685,
+"words": 54045
+},
+{
+"id": "red-badge-of-courage",
+"gid": 73,
+"title": "The Red Badge of Courage",
+"author": "Stephen Crane",
+"year": 1895,
+"genre": "war",
+"bytes": 260571,
+"words": 46087
+},
+{
+"id": "gallic-war",
+"gid": 10657,
+"title": "Commentaries on the Gallic War",
+"author": "Julius Caesar",
+"year": -50,
+"genre": "war",
+"bytes": 929189,
+"words": 159848
+},
+{
+"id": "koran-rodwell",
+"gid": 2800,
+"title": "The Koran",
+"author": "tr. J. M. Rodwell",
+"year": 1861,
+"genre": "religion",
+"bytes": 1098803,
+"words": 203205
+},
+{
+"id": "bhagavad-gita",
+"gid": 2388,
+"title": "The Bhagavad Gita (The Song Celestial)",
+"author": "tr. Edwin Arnold",
+"year": 1885,
+"genre": "religion",
+"bytes": 124100,
+"words": 20139
+},
+{
+"id": "confessions-augustine",
+"gid": 3296,
+"title": "The Confessions of Saint Augustine",
+"author": "Augustine of Hippo",
+"year": 400,
+"genre": "religion",
+"bytes": 602969,
+"words": 111824
+},
+{
+"id": "dhammapada",
+"gid": 2017,
+"title": "The Dhammapada",
+"author": "tr. F. Max Müller",
+"year": 1881,
+"genre": "religion",
+"bytes": 66661,
+"words": 12119
+},
+{
+"id": "frankenstein",
+"gid": 84,
+"title": "Frankenstein",
+"author": "Mary Shelley",
+"year": 1818,
+"genre": "fiction",
+"bytes": 423273,
+"words": 75042
+},
+{
+"id": "dracula",
+"gid": 345,
+"title": "Dracula",
+"author": "Bram Stoker",
+"year": 1897,
+"genre": "fiction",
+"bytes": 847553,
+"words": 161380
+},
+{
+"id": "dorian-gray",
+"gid": 174,
+"title": "The Picture of Dorian Gray",
+"author": "Oscar Wilde",
+"year": 1890,
+"genre": "fiction",
+"bytes": 433691,
+"words": 78934
+},
+{
+"id": "modest-proposal",
+"gid": 1080,
+"title": "A Modest Proposal",
+"author": "Jonathan Swift",
+"year": 1729,
+"genre": "nonfiction",
+"bytes": 19441,
+"words": 3410
+},
+{
+"id": "walden",
+"gid": 205,
+"title": "Walden",
+"author": "Henry David Thoreau",
+"year": 1854,
+"genre": "nonfiction",
+"bytes": 636747,
+"words": 115795
+},
+{
+"id": "common-sense",
+"gid": 147,
+"title": "Common Sense",
+"author": "Thomas Paine",
+"year": 1776,
+"genre": "nonfiction",
+"bytes": 126471,
+"words": 21997
+},
+{
+"id": "great-expectations",
+"gid": 1400,
+"title": "Great Expectations",
+"author": "Charles Dickens",
+"year": 1861,
+"genre": "literature",
+"bytes": 1009733,
+"words": 184403
+},
+{
+"id": "tale-of-two-cities",
+"gid": 98,
+"title": "A Tale of Two Cities",
+"author": "Charles Dickens",
+"year": 1859,
+"genre": "literature",
+"bytes": 768568,
+"words": 135842
+},
+{
+"id": "hamlet",
+"gid": 1524,
+"title": "Hamlet",
+"author": "William Shakespeare",
+"year": 1600,
+"genre": "literature",
+"bytes": 180161,
+"words": 31958
+},
+{
+"id": "romeo-and-juliet",
+"gid": 1513,
+"title": "Romeo and Juliet",
+"author": "William Shakespeare",
+"year": 1597,
+"genre": "literature",
+"bytes": 144380,
+"words": 25956
+},
+{
+"id": "bulfinch-mythology",
+"gid": 4928,
+"title": "Bulfinch’s Mythology",
+"author": "Thomas Bulfinch",
+"year": 1867,
+"genre": "mythology",
+"bytes": 1857524,
+"words": 329775
+},
+{
+"id": "iliad",
+"gid": 2199,
+"title": "The Iliad",
+"author": "Homer, tr. Samuel Butler",
+"year": -750,
+"genre": "mythology",
+"bytes": 809877,
+"words": 152699
+},
+{
+"id": "odyssey",
+"gid": 1727,
+"title": "The Odyssey",
+"author": "Homer, tr. Samuel Butler",
+"year": -700,
+"genre": "mythology",
+"bytes": 678177,
+"words": 129410
+},
+{
+"id": "arabian-nights",
+"gid": 128,
+"title": "The Arabian Nights Entertainments",
+"author": "Andrew Lang (ed.)",
+"year": 1898,
+"genre": "mythology",
+"bytes": 597749,
+"words": 111586
+},
+{
+"id": "meditations",
+"gid": 2680,
+"title": "Meditations",
+"author": "Marcus Aurelius",
+"year": 180,
+"genre": "philosophy",
+"bytes": 398634,
+"words": 72026
+},
+{
+"id": "republic",
+"gid": 1497,
+"title": "The Republic",
+"author": "Plato",
+"year": -375,
+"genre": "philosophy",
+"bytes": 1195060,
+"words": 216243
+},
+{
+"id": "the-prince",
+"gid": 1232,
+"title": "The Prince",
+"author": "Niccolò Machiavelli",
+"year": 1532,
+"genre": "philosophy",
+"bytes": 281399,
+"words": 49612
+},
+{
+"id": "beyond-good-and-evil",
+"gid": 4363,
+"title": "Beyond Good and Evil",
+"author": "Friedrich Nietzsche",
+"year": 1886,
+"genre": "philosophy",
+"bytes": 382772,
+"words": 62655
+},
+{
+"id": "leaves-of-grass",
+"gid": 1322,
+"title": "Leaves of Grass",
+"author": "Walt Whitman",
+"year": 1855,
+"genre": "poetry",
+"bytes": 738055,
+"words": 121712
+},
+{
+"id": "paradise-lost",
+"gid": 26,
+"title": "Paradise Lost",
+"author": "John Milton",
+"year": 1667,
+"genre": "poetry",
+"bytes": 457210,
+"words": 79745
+},
+{
+"id": "songs-innocence-experience",
+"gid": 1934,
+"title": "Songs of Innocence and of Experience",
+"author": "William Blake",
+"year": 1794,
+"genre": "poetry",
+"bytes": 32772,
+"words": 5602
+},
+{
+"id": "origin-of-species",
+"gid": 1228,
+"title": "On the Origin of Species",
+"author": "Charles Darwin",
+"year": 1859,
+"genre": "science",
+"bytes": 935178,
+"words": 155427
+},
+{
+"id": "relativity",
+"gid": 5001,
+"title": "Relativity: The Special and General Theory",
+"author": "Albert Einstein",
+"year": 1920,
+"genre": "science",
+"bytes": 187113,
+"words": 31555
+},
+{
+"id": "war-of-the-worlds",
+"gid": 36,
+"title": "The War of the Worlds",
+"author": "H. G. Wells",
+"year": 1898,
+"genre": "science",
+"bytes": 340425,
+"words": 60070
+},
+{
+"id": "franklin-autobiography",
+"gid": 148,
+"title": "The Autobiography of Benjamin Franklin",
+"author": "Benjamin Franklin",
+"year": 1791,
+"genre": "biography",
+"bytes": 377786,
+"words": 66372
+},
+{
+"id": "story-of-my-life",
+"gid": 2397,
+"title": "The Story of My Life",
+"author": "Helen Keller",
+"year": 1903,
+"genre": "biography",
+"bytes": 741472,
+"words": 134871
+},
+{
+"id": "up-from-slavery",
+"gid": 2376,
+"title": "Up from Slavery",
+"author": "Booker T. Washington",
+"year": 1901,
+"genre": "biography",
+"bytes": 420025,
+"words": 76627
+},
+{
+"id": "frederick-douglass",
+"gid": 23,
+"title": "Narrative of the Life of Frederick Douglass",
+"author": "Frederick Douglass",
+"year": 1845,
+"genre": "biography",
+"bytes": 224814,
+"words": 40747
+},
+{
+"id": "alice",
+"gid": 11,
+"title": "Alice’s Adventures in Wonderland",
+"author": "Lewis Carroll",
+"year": 1865,
+"genre": "children",
+"bytes": 150404,
+"words": 26449
+},
+{
+"id": "treasure-island",
+"gid": 120,
+"title": "Treasure Island",
+"author": "Robert Louis Stevenson",
+"year": 1883,
+"genre": "children",
+"bytes": 369249,
+"words": 68590
+},
+{
+"id": "grimms-fairy-tales",
+"gid": 2591,
+"title": "Grimms’ Fairy Tales",
+"author": "Brothers Grimm",
+"year": 1812,
+"genre": "children",
+"bytes": 531020,
+"words": 101109
+},
+{
+"id": "peter-pan",
+"gid": 16,
+"title": "Peter Pan",
+"author": "J. M. Barrie",
+"year": 1911,
+"genre": "children",
+"bytes": 262832,
+"words": 47439
+},
+{
+"id": "wizard-of-oz",
+"gid": 55,
+"title": "The Wonderful Wizard of Oz",
+"author": "L. Frank Baum",
+"year": 1900,
+"genre": "children",
+"bytes": 208347,
+"words": 39585
+},
+{
+"id": "sherlock-holmes",
+"gid": 1661,
+"title": "The Adventures of Sherlock Holmes",
+"author": "Arthur Conan Doyle",
+"year": 1892,
+"genre": "mystery",
+"bytes": 562331,
+"words": 104493
+},
+{
+"id": "hound-of-the-baskervilles",
+"gid": 2852,
+"title": "The Hound of the Baskervilles",
+"author": "Arthur Conan Doyle",
+"year": 1902,
+"genre": "mystery",
+"bytes": 326161,
+"words": 59122
+},
+{
+"id": "man-who-was-thursday",
+"gid": 1695,
+"title": "The Man Who Was Thursday",
+"author": "G. K. Chesterton",
+"year": 1908,
+"genre": "mystery",
+"bytes": 328120,
+"words": 58084
+},
+{
+"id": "woman-in-white",
+"gid": 583,
+"title": "The Woman in White",
+"author": "Wilkie Collins",
+"year": 1859,
+"genre": "mystery",
+"bytes": 1360094,
+"words": 244766
+},
+{
+"id": "moby-dick",
+"gid": 2701,
+"title": "Moby-Dick",
+"author": "Herman Melville",
+"year": 1851,
+"genre": "adventure",
+"bytes": 1234481,
+"words": 212793
+},
+{
+"id": "around-the-world-80-days",
+"gid": 103,
+"title": "Around the World in Eighty Days",
+"author": "Jules Verne",
+"year": 1873,
+"genre": "adventure",
+"bytes": 370872,
+"words": 63286
+},
+{
+"id": "twenty-thousand-leagues",
+"gid": 164,
+"title": "Twenty Thousand Leagues under the Sea",
+"author": "Jules Verne",
+"year": 1870,
+"genre": "adventure",
+"bytes": 589720,
+"words": 103005
+},
+{
+"id": "robinson-crusoe",
+"gid": 521,
+"title": "Robinson Crusoe",
+"author": "Daniel Defoe",
+"year": 1719,
+"genre": "adventure",
+"bytes": 625631,
+"words": 120824
+},
+{
+"id": "rubaiyat",
+"gid": 246,
+"title": "The Rubáiyát of Omar Khayyám",
+"author": "tr. Edward FitzGerald",
+"year": 1859,
+"genre": "poetry",
+"bytes": 68365,
+"words": 11719
+}
+]
